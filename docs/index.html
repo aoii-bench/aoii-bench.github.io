@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AoII Bench measures ROS 2 latency and how long an application goes without the information it needs.">
+  <meta name="color-scheme" content="light"><title>AoII Bench | ROS 2 middleware benchmark</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css">
+  <script src="config.js"></script><script defer src="data/timeline-model.js"></script>
+  <script defer src="data/results.js"></script><script defer src="data/studio-traces.js"></script>
+  <script defer src="data/observer.js"></script><script defer src="data/figure-study.js"></script><script defer src="data/distributions.js"></script>
+  <script defer src="data/measured-scatter.js"></script><script defer src="assets/scatter.js"></script>
+  <script defer src="data/guided-demo.js"></script><script defer src="assets/guided-demo.js"></script>
+  <script defer src="assets/robot-route.js"></script>
+  <script defer src="assets/model.js"></script><script defer src="assets/timeline.js"></script><script defer src="assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap masthead"><a class="wordmark" href="#main"><img src="assets/mark.svg" width="28" height="28" alt="">AoII Bench</a><nav aria-label="Main navigation"><a href="#measurement">Measurement</a><a href="#tool">Tool</a><a href="#results">Results</a><a href="#guide">Documentation</a></nav><a class="source-link" href="#project">Project</a></div></header>
+<main id="main" class="wrap">
+<div class="introduction">
+ <h1><span>AoII Bench:</span> Fast messages can still leave robots waiting</h1>
+ <div class="intro-copy">
+  <p>AoII Bench measures ROS 2 latency and information gaps.</p>
+  <p>Age of Incorrect Information (AoII) tracks how long a subscriber lacks usable data.</p>
+ </div>
+ <dl class="intro-facts">
+  <div><dt>ROS 2 distributions</dt><dd>Humble and Jazzy</dd></div>
+  <div><dt>Interfaces</dt><dd>CLI and desktop</dd></div>
+  <div><dt>Evaluated middleware</dt><dd>Cyclone DDS, Fast DDS, Zenoh</dd></div>
+ </dl>
+</div>
+
+<section id="robot-experiment" class="robot-experiment" aria-labelledby="robot-title">
+ <div class="robot-heading">
+  <h2 id="robot-title"><span class="section-number">1.</span> Follow the route through a link outage</h2>
+ </div>
+ <div class="robot-layout">
+  <figure class="robot-panel">
+   <div class="robot-panel-head">
+    <p class="robot-legend"><span>Illustrative animation</span><span class="robot-route-key">Planned route</span><span class="robot-path-key">Robot path</span></p>
+    <button id="robot-play" type="button" aria-label="Play animation" title="Play animation"><span aria-hidden="true">▶</span></button>
+   </div>
+   <canvas id="robot-route" width="600" height="185" role="img" aria-label="Illustrative robot on a winding planned route." aria-describedby="robot-motion-note">Illustrative robot route.</canvas>
+   <figcaption>Reference test · 2 s link outage · ROS 2 Jazzy · Wi-Fi 2.4 GHz · IMU · Reliable, Keep Last 10</figcaption>
+  </figure>
+  <div class="robot-controls robot-settings">
+   <fieldset class="robot-options robot-middleware">
+    <legend>Middleware</legend>
+    <label><input type="radio" name="robot-middleware" value="Cyclone DDS" checked> Cyclone DDS</label>
+    <label><input type="radio" name="robot-middleware" value="Fast DDS"> Fast DDS</label>
+    <label><input type="radio" name="robot-middleware" value="Zenoh"> Zenoh</label>
+   </fieldset>
+   <label for="robot-delay">Transport delay <output for="robot-delay">Off</output></label>
+   <input id="robot-delay" type="range" min="0" max="500" step="10" value="0">
+   <label for="robot-loss">Loss burst <output for="robot-loss">Off</output></label>
+   <input id="robot-loss" type="range" min="0" max="1000" step="100" value="0">
+   <label for="robot-outage">Link outage <output for="robot-outage">2 s</output></label>
+   <input id="robot-outage" type="range" min="0" max="3000" step="100" value="2000">
+  </div>
+  <p id="robot-motion-note" class="robot-note figure-caption">Illustration based on the measured outage in <a href="SOURCES.md#robot-route-comparison">Table 3</a>. The route is schematic and deviations are exaggerated.</p>
+ </div>
+</section>
+
+<section id="measurement" class="measurement" aria-labelledby="measurement-title">
+ <div class="section-intro">
+  <h2 id="measurement-title"><span class="section-number">2.</span> Measurement timeline</h2>
+  <p>Add a link outage and watch AoII rise while no updates arrive.</p>
+ </div>
+ <div class="timeline-workbench">
+  <div class="timeline-controls">
+   <label for="transport-delay">Transport delay <output id="transport-value" for="transport-delay"></output><input id="transport-delay" type="range" min="0" max="250" step="10" value="10"></label>
+   <label for="loss-burst">Loss bursts <output id="burst-value" for="loss-burst"></output><input id="loss-burst" type="range" min="0" max="4" step="1" value="0"></label>
+   <label for="link-outage">Link outages <output id="outage-value" for="link-outage"></output><input id="link-outage" type="range" min="0" max="800" step="50" value="0"></label>
+   <label for="load">Publisher work <output id="load-value" for="load"></output><input id="load" type="range" min="20" max="240" step="10" value="70"></label>
+   <label for="period">Publication period<select id="period"><option value="100">100 ms</option><option value="200">200 ms</option></select></label>
+   <div class="timeline-actions"><button id="replay" type="button">Replay timeline</button></div>
+  </div>
+  <figure class="timeline-figure">
+   <p class="illustration-note">Illustrative model</p>
+   <ul class="chart-key" aria-label="Timeline legend"><li><i class="key planned"></i>Scheduled-time latency</li><li><i class="key send"></i>Publish-call latency</li><li><i class="key age"></i>AoII</li><li><i class="key lost"></i>Dropped in transport</li><li><i class="key outage"></i>Link outage</li></ul>
+   <div id="timeline-chart" class="timeline-chart"></div>
+   <figcaption class="timeline-reading"><span id="sample-reading"></span><span id="slot-reading" aria-live="polite"></span></figcaption>
+  </figure>
+ </div>
+ <dl class="timeline-rules">
+  <div><dt>Publisher</dt><dd>A busy publisher skips scheduled slots.</dd></div>
+  <div><dt>Transport</dt><dd>Loss bursts drop consecutive sends. An outage drops sends while the link is down.</dd></div>
+  <div><dt>Consumer</dt><dd>The selective consumer checks every half period. AoII rises when it is more than one update behind.</dd></div>
+ </dl>
+</section>
+
+<section id="tool" class="section" aria-labelledby="tool-title">
+ <div class="section-heading"><h2 id="tool-title"><span class="section-number">3.</span> Plan, run and inspect</h2></div>
+ <div class="tool-showcase">
+  <div class="tool-steps">
+   <dl>
+    <div><dt>Plan a campaign</dt><dd>Set workload, middleware and QoS.</dd></div>
+    <div><dt>Run the benchmark</dt><dd>Check the host and track progress.</dd></div>
+    <div><dt>Inspect the results</dt><dd>Review and export a report.</dd></div>
+   </dl>
+   <a href="#quickstart">CLI quick start</a>
+  </div>
+  <div class="tool-media">
+   <figure class="tool-recording">
+    <video id="local-workflow-video" controls muted playsinline preload="metadata" poster="assets/gui-results.png" width="1100" height="760" aria-label="Recorded local GUI campaign from setup through report export">
+     <source src="assets/gui-demo.mp4" type="video/mp4">
+     <a href="assets/gui-demo.mp4">Open the local recording</a>
+    </video>
+    <figcaption>Desktop recording · Local Jazzy IMU run. <a href="SOURCES.md#guided-local-workflow">Recording and scope</a></figcaption>
+   </figure>
+   <p class="data-links"><a href="#local-campaign">Try the browser walkthrough</a></p>
+  </div>
+ </div>
+</section>
+
+<section id="guide" class="section documentation" aria-labelledby="guide-title">
+ <div class="section-heading"><h2 id="guide-title"><span class="section-number">4.</span> Use AoII Bench</h2></div>
+ <div class="docs-layout"><nav class="docs-nav" role="tablist" aria-label="Documentation" aria-orientation="vertical"><button id="doc-install" role="tab" aria-selected="true" aria-controls="install" data-doc="install">Installation</button><button id="doc-quickstart" role="tab" aria-selected="false" aria-controls="quickstart" data-doc="quickstart">Local quick start</button><button id="doc-campaigns" role="tab" aria-selected="false" aria-controls="campaigns" data-doc="campaigns">Matrix campaigns</button><button id="doc-desktop" role="tab" aria-selected="false" aria-controls="desktop-guide" data-doc="desktop-guide">Desktop tour</button><button id="doc-help" role="tab" aria-selected="false" aria-controls="help" data-doc="help">FAQ &amp; troubleshooting</button></nav>
+ <div class="docs-content">
+ <section id="install" role="tabpanel" aria-labelledby="doc-install">
+  <h3>Build from source</h3>
+  <p>Use ROS 2 Jazzy on Ubuntu 24.04 or Humble on Ubuntu 22.04.</p>
+  <p>Install Python 3.10+, development headers, CMake, a C++ compiler, and the RMW packages you need.</p>
+  <p>For the desktop app, also install <code>python3-tk</code>.</p>
+  <p>Set <code>BENCH_CLI</code> and <code>BENCH_DESKTOP_CLI</code> to the installed command paths before running the examples.</p>
+  <div class="code-panel"><div class="code-title"><span>From the checkout root</span><button type="button" data-copy="install-code">Copy</button></div><pre id="install-code"><code>source /opt/ros/jazzy/setup.bash
+python3 -m venv --system-site-packages .venv
+source .venv/bin/activate
+pip install -e .
+
+cmake -S core -B build-core \
+  -DCMAKE_BUILD_TYPE=Release
+cmake --build build-core -j 2
+
+cmake -S workloads -B build \
+  -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j 2
+
+"$BENCH_DESKTOP_CLI"</code></pre></div><p>On Humble, source <code>/opt/ros/humble/setup.bash</code>.</p></section>
+ <section id="quickstart" role="tabpanel" aria-labelledby="doc-quickstart"><h3>Run a local workload</h3><p>Run an IMU benchmark with Cyclone DDS.<br><code>--no-isolated-local</code> uses the current network.</p><div class="code-panel"><div class="code-title"><span>Local example</span><button type="button" data-copy="run-code">Copy</button></div><pre id="run-code"><code>"$BENCH_CLI" plan \
+  --middlewares cyclone \
+  --workloads imu --rates 100 \
+  --qos reliable-10 --preset quick \
+  --rounds 1 --no-isolated-local \
+  --output plan.json
+
+"$BENCH_CLI" run --distro jazzy \
+  --plan plan.json \
+  --run-dir results/local --wait
+
+"$BENCH_CLI" status results/local</code></pre></div><h3 id="recorded-campaign-title">Review a recorded campaign</h3><p>The example compares three RMWs, two payload sizes and two rates, with 60 seconds measured per condition. <a data-download data-href="data/campaign-transcript.txt" hidden>Download transcript</a></p><figure class="terminal-demo" aria-labelledby="recorded-campaign-title"><button id="terminal-toggle" type="button" aria-pressed="false">Play transcript</button><img src="assets/terminal-still.svg" width="720" height="510" loading="lazy" alt="Condensed actual terminal output from the completed local campaign"></figure>
+  <section id="local-campaign" class="guided-workflow" aria-labelledby="workflow-title">
+   <h4 id="workflow-title">Try a local campaign in the browser</h4>
+   <div id="bench-demo" class="bench-demo">
+    <div class="demo-toolbar"><span id="demo-state" role="status"></span><button id="demo-reset" type="button">Restart walkthrough</button></div>
+    <div class="demo-layout">
+     <nav class="demo-nav" aria-label="Campaign walkthrough steps">
+      <button type="button" aria-current="step" data-demo-step="0">Create</button>
+      <button type="button" data-demo-step="1" disabled>Host check</button>
+      <button type="button" data-demo-step="2" disabled>Run</button>
+      <button type="button" data-demo-step="3" disabled>Results</button>
+      <button type="button" data-demo-step="4" disabled>Report</button>
+     </nav>
+     <div id="demo-panel" class="demo-panel"></div>
+    </div>
+   </div>
+   <p class="figure-caption scatter-provenance"><span id="demo-provenance"></span> <a href="SOURCES.md#guided-local-workflow">Workflow evidence</a></p>
+  </section>
+ </section>
+ <section id="campaigns" role="tabpanel" aria-labelledby="doc-campaigns"><h3>Run a matrix campaign</h3><p>Register your hosts and substitute their IDs in the plan. The desktop can export a host registry.</p><div class="code-panel"><div class="code-title"><span>Plan, execute and compare</span><button type="button" data-copy="matrix-code">Copy</button></div><pre id="matrix-code"><code>"$BENCH_CLI" matrix \
+  --host-ids "$HOST_ID_A" "$HOST_ID_B" \
+  --middlewares fast cyclone \
+  --profiles sensor --topologies pair \
+  --workloads imu --rates 100 \
+  --qos reliable-10 --preset quick \
+  --output matrix.json
+
+"$BENCH_CLI" mesh-run --hosts hosts.json \
+  --plan matrix.json --run-dir results/pair
+"$BENCH_CLI" mesh-status results/pair
+"$BENCH_CLI" mesh-collect results/pair
+
+"$BENCH_CLI" compare results/a/report.html \
+  results/b/report.html --output comparison.html</code></pre></div><p>Set <code>HOST_ID_A</code> and <code>HOST_ID_B</code> to registered host IDs before use. The CLI requires <code>mesh-run --plan</code>. Remote execution was not exercised for this page.</p><dl class="artifacts"><div><dt>Plan JSON</dt><dd>The intended conditions and schedule.</dd></div><div><dt>Sender / receiver CSV</dt><dd>The recorded attempt and reception events.</dd></div><div><dt>Summary JSON</dt><dd>Counts, metrics and execution quality.</dd></div><div><dt>HTML report</dt><dd>Results with their measurement boundary.</dd></div></dl></section>
+ <section id="desktop-guide" class="desktop-guide" role="tabpanel" aria-labelledby="doc-desktop" hidden>
+  <h3>Desktop tour</h3>
+  <div class="desktop-tour"><div class="tour-head"><a id="gui-full" href="assets/studio-live.webp">Open full image</a></div><div class="gui-tabs" role="tablist" aria-label="Desktop views"><button role="tab" aria-controls="gui-panel" aria-selected="true" data-gui="live">Live run</button><button role="tab" aria-controls="gui-panel" aria-selected="false" data-gui="compare">Results &amp; compare</button><button role="tab" aria-controls="gui-panel" aria-selected="false" data-gui="reports">Runs &amp; reports</button><button role="tab" aria-controls="gui-panel" aria-selected="false" data-gui="benchmark">Benchmark setup</button><button role="tab" aria-controls="gui-panel" aria-selected="false" data-gui="hosts">Hosts</button><button role="tab" aria-controls="gui-panel" aria-selected="false" data-gui="advanced">Advanced</button></div><div id="gui-panel" role="tabpanel" tabindex="0"><figure><img id="gui-image" src="assets/studio-live.webp" width="1380" height="940" loading="lazy" alt="Completed local campaign with paired latency and missing-sample plots"><figcaption id="gui-caption"></figcaption></figure></div></div>
+  <h4>Publisher overload recording</h4>
+  <figure class="product-recording"><video id="hero-video" muted playsinline preload="none" poster="assets/studio-live.webp" aria-label="Actual Cyclone DDS overload in the native desktop"><source src="assets/studio-demo.webm" type="video/webm"></video><div class="video-bar"><button id="video-toggle" type="button" aria-pressed="false">Play recorded run</button><a href="assets/studio-full.webm">Full recording</a></div><figcaption>Cyclone DDS, 6.22 MB at 1,000 Hz. The publisher falls behind. <span class="preliminary">Preliminary</span></figcaption></figure>
+  <p><a href="README.md#desktop-capture-scope">Capture notes and measurement conditions</a></p>
+ </section>
+ <section id="help" role="tabpanel" aria-labelledby="doc-help">
+  <div class="help-grid">
+   <div>
+    <h3>Frequently asked</h3>
+    <dl class="help-list">
+     <dt>What does planned-time latency include?</dt>
+     <dd>For each received sample, subtract its scheduled time from its observation time. This includes publication lag and delivery time.</dd>
+     <dt>Why show two delivery ratios?</dt>
+     <dd>Received / published covers send attempts. Received / scheduled also counts missed publications.</dd>
+     <dt>How should I validate a benchmark result?</dt>
+     <dd>Test the result with your application, device, and end-to-end workload.</dd>
+     <dt>Can I compare independent machines?</dt>
+     <dd>Use matrix campaigns with calibrated clocks for one-way latency.</dd>
+     <dt>Is the desktop overhead included?</dt>
+     <dd>Delivery was unchanged in paired runs with the desktop app idle. <a href="#idle-desktop">Idle desktop results</a></dd>
+    </dl>
+   </div>
+   <div>
+    <h3>Troubleshooting</h3>
+    <dl class="help-list">
+     <dt>“C++ core is missing”</dt>
+     <dd>Build <code>core/</code> into <code>build-core/</code> from the Python package checkout. Rebuild after changing core source.</dd>
+     <dt>The worker or RMW cannot load</dt>
+     <dd>Source ROS, install the selected RMW, and build <code>workloads/</code>. Run <code>"$BENCH_CLI" doctor --distro jazzy</code> to check the setup.</dd>
+     <dt>The result directory already exists</dt>
+     <dd>Use a new directory for a rerun. Inspect the previous run with <code>"$BENCH_CLI" status results/local</code>.</dd>
+     <dt>The local namespace helper is unavailable</dt>
+     <dd><code>--no-isolated-local</code> uses the current network. Record that setting with the run.</dd>
+     <dt>Fast DDS cannot discover a peer</dt>
+     <dd>Check that loopback is up. The recorded local campaign used native Fast DDS defaults in a private loopback namespace. <a href="SOURCES.md#fast-dds-discovery-notes">Discovery notes</a></dd>
+     <dt>No messages arrive or latency is unavailable</dt>
+     <dd>Check the worker logs, middleware discovery, and clock quality. Keep the failed run and its denominator in the results.</dd>
+    </dl>
+   </div>
+  </div>
+ </section>
+ </div></div>
+</section>
+
+<section id="results" class="section" aria-labelledby="results-title">
+ <div class="section-heading"><h2 id="results-title"><span class="section-number">5.</span> Measurements and results</h2></div>
+ <article id="measured-scatter" class="data-article measured-scatter" aria-labelledby="scatter-title">
+  <div class="scatter-heading">
+   <h3 id="scatter-title"><span class="result-number">①</span> Delivered-message p99 latency and mean AoII</h3>
+   <p>Each point is one measured run. p99 covers delivered messages. Mean AoII includes information gaps.</p>
+  </div>
+  <div class="scatter-filters">
+   <label for="scatter-rmw">Highlight middleware<select id="scatter-rmw"><option value="all">All middleware</option></select></label>
+   <label for="scatter-link">Link<select id="scatter-link"><option value="all">All links</option></select></label>
+   <label for="scatter-consumer">Consumer type<select id="scatter-consumer"><option>selective</option><option>cumulative</option></select></label>
+  </div>
+  <figure class="scatter-figure">
+   <div class="scatter-layout">
+    <div id="scatter-plot" class="scatter-plot" role="group" aria-label="Measured p99 latency and mean AoII scatter plot">
+     <div id="scatter-axes" aria-hidden="true"></div>
+     <div id="scatter-points"></div>
+     <p id="scatter-empty" class="scatter-empty" role="status" hidden>This filter combination has no paired measurements.</p>
+    </div>
+    <div class="scatter-inspector">
+     <p id="scatter-hint">Select a point.</p>
+     <div id="scatter-detail" role="tooltip" hidden>
+      <strong id="scatter-point-title"></strong>
+      <dl>
+       <div><dt>p99 latency</dt><dd id="scatter-point-latency"></dd></div>
+       <div><dt>Mean AoII</dt><dd id="scatter-point-age"></dd></div>
+       <div><dt>QoS</dt><dd id="scatter-point-qos"></dd></div>
+       <div><dt>ROS 2</dt><dd id="scatter-point-ros"></dd></div>
+       <div><dt>Workload</dt><dd id="scatter-point-workload"></dd></div>
+       <div><dt>Rate</dt><dd id="scatter-point-rate"></dd></div>
+       <div id="scatter-point-link-row" hidden><dt>Link</dt><dd id="scatter-point-link"></dd></div>
+       <div><dt>Campaign</dt><dd id="scatter-point-campaign"></dd></div>
+      </dl>
+     </div>
+     <div id="scatter-navigation" class="scatter-navigation" aria-label="Explore points in the current view">
+      <button id="scatter-prev" type="button" aria-label="Previous point">Previous</button><button id="scatter-next" type="button" aria-label="Next point">Next</button>
+     </div>
+    </div>
+   </div>
+   <ul class="scatter-legend" aria-label="Middleware markers" id="scatter-legend"></ul>
+   <figcaption class="scatter-provenance">
+    <span id="scatter-source" aria-live="polite"></span>
+    <a href="SOURCES.md#measured-s1-scatter">Data sources and derivation</a>
+   </figcaption>
+  </figure>
+  <p class="figure-caption">Humble and Jazzy S1 steady streams. Mean AoII uses a one-period deadline and a one-update gap threshold. Cumulative AoII covers point-cloud runs.</p>
+ </article>
+
+ <article id="local-loopback" class="data-article local-study" aria-labelledby="local-loopback-title"><div class="article-heading"><div><h3 id="local-loopback-title"><span class="result-number">②</span> Local loopback campaign</h3><p id="local-campaign-context">Jazzy on WSL · Reliable, Keep Last 10 · 60 s per run</p></div></div>
+ <div class="local-filters">
+  <label for="campaign-condition">Payload and rate<select id="campaign-condition"></select></label>
+  <label for="local-view-picker">Result view<select id="local-view-picker">
+   <option value="local-view-distribution">Distribution</option>
+   <option value="local-view-summary">Run summary</option>
+   <option value="local-view-trace">Over time</option>
+  </select></label>
+ </div>
+ <div id="local-view-distribution" data-local-view>
+  <div id="distribution-panels" class="distribution-panels"></div>
+ </div>
+ <div id="local-view-summary" data-local-view hidden>
+  <div id="local-table"></div><div id="local-counts" class="missing-panels"></div>
+  <p class="method-line"><span class="planned-text">Planned = observed − scheduled</span><span class="send-text">Send-time = observed − publish-call entry</span></p>
+  <p class="figure-caption">Missing samples have no finite latency. The p99 ratio compares distributions.</p>
+ </div>
+ <div id="local-view-trace" data-local-view hidden>
+  <div id="trace-chart" class="local-traces"></div><p id="trace-description" class="figure-caption"></p>
+ </div>
+ <p id="local-conditions" class="figure-caption" hidden></p>
+ <p id="local-caveat" class="figure-caption" hidden></p>
+ <p class="figure-caption result-links">
+  <span id="local-campaign-source" hidden></span>
+  <a id="local-report-link" href="local-report.html">Campaign report</a>
+  <a href="SOURCES.md#latest-measured-campaign-and-completed-desktop-review">Data source</a>
+  <a id="local-data-link" data-download data-href="data/campaign.json" hidden>Download summary</a>
+  <a id="local-ledger-link" data-download data-href="data/campaign-ledger.csv.gz" hidden>Download matched ledger</a>
+ </p>
+ </article>
+
+ <article id="consumer-outcomes" class="data-article" aria-labelledby="consumer-outcomes-title">
+  <div class="article-heading"><h3 id="consumer-outcomes-title"><span class="result-number">③</span> Application outcomes by consumer type</h3></div>
+  <p>Hardware-in-the-loop study on ROS 2 Humble and Jazzy.</p>
+  <div class="consumer-key">
+   <ul class="consumer-key-group" aria-label="Middleware markers">
+    <li><span class="consumer-marker" aria-hidden="true">□</span> Cyclone DDS</li>
+    <li><span class="consumer-marker" aria-hidden="true">○</span> Fast DDS</li>
+    <li><span class="consumer-marker" aria-hidden="true">△</span> Zenoh</li>
+   </ul>
+   <ul class="consumer-key-group consumer-qos" aria-label="QoS markers">
+    <li><span class="consumer-marker reliable" aria-hidden="true"></span> Reliable</li>
+    <li><span class="consumer-marker best-effort" aria-hidden="true"></span> Best effort</li>
+   </ul>
+  </div>
+  <div class="consumer-panels">
+   <figure><img src="assets/figures/consumer-state.svg" width="355" height="285" loading="lazy" alt="Selective consumer tracking error versus mean AoII"></figure>
+   <figure><img src="assets/figures/consumer-event.svg" width="355" height="285" loading="lazy" alt="Reactive consumer contacts versus mean AoII"></figure>
+   <figure><img src="assets/figures/consumer-complete.svg" width="355" height="285" loading="lazy" alt="Cumulative consumer waiting stop versus mean AoII"></figure>
+  </div>
+  <p class="figure-caption result-links">
+   <span id="consumer-caption"></span>
+   <a href="SOURCES.md#redesigned-measurement-model-and-adapted-figures">Data source</a>
+   <a href="#supplementary-results">Supplementary results</a>
+  </p>
+ </article>
+</section>
+
+<section id="scope" class="section scope"><h2><span class="section-number">6.</span> Choose the right experiment</h2><div><h3>Useful for</h3><ul><li>Comparing an RMW under your actual workload and QoS.</li><li>Finding publishers that miss their intended rate.</li><li>Testing wired and Wi-Fi behavior under declared conditions.</li><li>Tracking regressions with the same saved plan.</li></ul></div><div><h3>Limits</h3><ul><li>A local example cannot rank all middleware.</li><li>Independent-host latency needs calibrated clocks.</li><li>A configuration flag does not prove the transport used.</li><li>Finite measurements do not establish real-time guarantees.</li></ul></div></section>
+<section id="project" class="section project">
+ <h2><span class="section-number">7.</span> Project and contribution</h2>
+ <p>Contribute a workload, improve the docs, or share a campaign with its measurement conditions.</p>
+ <a href="README.md#updating-results">How to include results</a>
+</section>
+<section id="supplementary-results" class="section" aria-labelledby="supplementary-title">
+ <div class="section-heading"><h2 id="supplementary-title">Supplementary results</h2></div>
+ <article id="historical-wifi" class="data-article" aria-labelledby="historical-wifi-title">
+  <h3 id="historical-wifi-title">Historical Wi-Fi observations</h3>
+  <p class="result-intro">These Humble Wi-Fi trials used 1280 × 720 RGB8 at 30 Hz with reliable QoS and Keep Last 10.<br>Cyclone DDS delivered all 326 attempted samples out of 1,800 scheduled.</p>
+  <div class="result-visual">
+   <figure>
+    <p class="wireless-metric">Received / scheduled (%)</p>
+    <div id="wireless-chart"></div>
+    <div id="wireless-table"></div>
+    <figcaption class="result-links">
+     <span>Wi-Fi archive · 2026-09-15 · 3 runs · Delivery counts only</span>
+     <a href="SOURCES.md#claim-and-number-map">Data source</a>
+    </figcaption>
+   </figure>
+   <a data-download data-href="data/historical-wireless.csv" hidden>Download archive extract</a>
+  </div>
+ </article>
+ <article id="idle-desktop" class="data-article" aria-labelledby="idle-desktop-title">
+  <h3 id="idle-desktop-title">Cost of an idle desktop</h3>
+  <p class="result-intro">In paired runs, delivery was unchanged with the desktop app idle.<br>The chart shows the difference in worker CPU use in percentage points.</p>
+  <div class="result-visual">
+   <label class="observer-filter" for="observer-condition">Study condition<select id="observer-condition"></select></label>
+   <figure>
+    <div id="observer-chart"></div>
+    <figcaption>Idle desktop study · Collection date unavailable · 3 paired rounds per middleware. <a href="SOURCES.md#latest-measured-campaign-and-completed-desktop-review">Data source</a><br>Dots show pairs and labels show medians. Each run measured 10 s after a 31 s warmup.</figcaption>
+   </figure>
+   <a data-download data-href="data/desktop-cost.json" hidden>Download paired observations</a>
+  </div>
+ </article>
+ <article id="reactive-correlation" class="data-article" aria-labelledby="reactive-correlation-title">
+  <h3 id="reactive-correlation-title">Archived reactive-control correlation</h3>
+  <p>Spearman ρ with collision rate was <strong>0.929 for AoII</strong> and <strong>0.527 for p99 latency</strong>.</p>
+  <p class="figure-caption result-links">
+   <span>9 conditions · 12 shared seeds</span>
+   <a href="SOURCES.md#claim-and-number-map">Data source</a>
+   <a data-download data-href="data/advanced-correlation.csv" hidden>Download correlation extract</a>
+  </p>
+ </article>
+ <article id="additional-results" class="data-article" hidden></article>
+</section>
+</main>
+<footer class="wrap"><span>AoII Bench</span><nav aria-label="Page information"><a href="README.md">Page notes</a><a href="SOURCES.md">Sources</a><a href="DESIGN.md">Design</a><a href="#guide">Documentation</a></nav></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+</body></html>

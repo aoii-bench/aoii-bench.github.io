@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>AoII Bench · Measured local campaign</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="config.js"></script>
+  <script defer src="assets/downloads.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap masthead">
+    <a class="wordmark" href="index.html"><img src="assets/mark.svg" width="28" height="28" alt="">AoII Bench</a>
+    <a class="report-back" href="index.html#results">← Back to results</a>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <div class="introduction">
+    <h1>Local loopback campaign</h1>
+    <div class="intro-copy">
+      <p class="report-status">Preliminary results · <time datetime="2026-12-02">2026-12-02</time></p>
+      <p>ROS 2 Jazzy on WSL with reliable QoS and Keep Last 10.</p>
+    </div>
+    <dl class="intro-facts report-facts">
+      <div><dt>Measured conditions</dt><dd>12</dd></div>
+      <div><dt>Per condition</dt><dd>60 s</dd></div>
+      <div><dt>Middleware tested</dt><dd>3</dd></div>
+    </dl>
+  </div>
+
+  <section class="report-condition" aria-labelledby="large-100">
+    <h2 id="large-100">6.22 MB · 100 Hz · reliable-10 · 60 s</h2>
+    <div class="report-table-scroll" role="region" aria-labelledby="large-100" tabindex="0">
+      <table class="result-table report-table">
+        <thead>
+        <tr>
+          <th scope="col">Middleware</th>
+          <th scope="col" class="planned-text">Planned p99 / ms</th>
+          <th scope="col" class="send-text">Send-time p99 / ms</th>
+          <th scope="col">p99 ratio</th>
+          <th scope="col">Scheduled</th>
+          <th scope="col">Attempted</th>
+          <th scope="col">Received</th>
+          <th scope="col">Never attempted</th>
+          <th scope="col">Total missing</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <th scope="row">Cyclone DDS</th>
+          <td class="planned-text">182.777</td>
+          <td class="send-text">178.816</td>
+          <td>1.02×</td>
+          <td>6,000</td>
+          <td>5,466</td>
+          <td>4,051</td>
+          <td>534</td>
+          <td>1,949</td>
+        </tr>
+        <tr>
+          <th scope="row">Fast DDS</th>
+          <td class="planned-text">132.049</td>
+          <td class="send-text">126.099</td>
+          <td>1.05×</td>
+          <td>6,000</td>
+          <td>5,881</td>
+          <td>5,526</td>
+          <td>119</td>
+          <td>474</td>
+        </tr>
+        <tr>
+          <th scope="row">Zenoh</th>
+          <td class="planned-text">26.329</td>
+          <td class="send-text">20.094</td>
+          <td>1.31×</td>
+          <td>6,000</td>
+          <td>5,921</td>
+          <td>5,921</td>
+          <td>79</td>
+          <td>79</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="report-condition" aria-labelledby="small-100">
+    <h2 id="small-100">296 B · 100 Hz · reliable-10 · 60 s</h2>
+    <div class="report-table-scroll" role="region" aria-labelledby="small-100" tabindex="0">
+      <table class="result-table report-table">
+        <thead>
+        <tr>
+          <th scope="col">Middleware</th>
+          <th scope="col" class="planned-text">Planned p99 / ms</th>
+          <th scope="col" class="send-text">Send-time p99 / ms</th>
+          <th scope="col">p99 ratio</th>
+          <th scope="col">Scheduled</th>
+          <th scope="col">Attempted</th>
+          <th scope="col">Received</th>
+          <th scope="col">Never attempted</th>
+          <th scope="col">Total missing</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <th scope="row">Cyclone DDS</th>
+          <td class="planned-text">0.483</td>
+          <td class="send-text">0.369</td>
+          <td>1.31×</td>
+          <td>6,000</td>
+          <td>6,000</td>
+          <td>6,000</td>
+          <td>0</td>
+          <td>0</td>
+        </tr>
+        <tr>
+          <th scope="row">Fast DDS</th>
+          <td class="planned-text">0.552</td>
+          <td class="send-text">0.442</td>
+          <td>1.25×</td>
+          <td>6,000</td>
+          <td>6,000</td>
+          <td>6,000</td>
+          <td>0</td>
+          <td>0</td>
+        </tr>
+        <tr>
+          <th scope="row">Zenoh</th>
+          <td class="planned-text">0.805</td>
+          <td class="send-text">0.640</td>
+          <td>1.26×</td>
+          <td>6,000</td>
+          <td>6,000</td>
+          <td>6,000</td>
+          <td>0</td>
+          <td>0</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="report-condition" aria-labelledby="small-1000">
+    <h2 id="small-1000">296 B · 1000 Hz · reliable-10 · 60 s</h2>
+    <div class="report-table-scroll" role="region" aria-labelledby="small-1000" tabindex="0">
+      <table class="result-table report-table">
+        <thead>
+        <tr>
+          <th scope="col">Middleware</th>
+          <th scope="col" class="planned-text">Planned p99 / ms</th>
+          <th scope="col" class="send-text">Send-time p99 / ms</th>
+          <th scope="col">p99 ratio</th>
+          <th scope="col">Scheduled</th>
+          <th scope="col">Attempted</th>
+          <th scope="col">Received</th>
+          <th scope="col">Never attempted</th>
+          <th scope="col">Total missing</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <th scope="row">Cyclone DDS</th>
+          <td class="planned-text">0.331</td>
+          <td class="send-text">0.219</td>
+          <td>1.51×</td>
+          <td>60,000</td>
+          <td>59,991</td>
+          <td>59,991</td>
+          <td>9</td>
+          <td>9</td>
+        </tr>
+        <tr>
+          <th scope="row">Fast DDS</th>
+          <td class="planned-text">0.424</td>
+          <td class="send-text">0.311</td>
+          <td>1.36×</td>
+          <td>60,000</td>
+          <td>59,995</td>
+          <td>59,995</td>
+          <td>5</td>
+          <td>5</td>
+        </tr>
+        <tr>
+          <th scope="row">Zenoh</th>
+          <td class="planned-text">0.565</td>
+          <td class="send-text">0.454</td>
+          <td>1.24×</td>
+          <td>60,000</td>
+          <td>59,994</td>
+          <td>59,994</td>
+          <td>6</td>
+          <td>6</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="report-condition" aria-labelledby="large-1000">
+    <h2 id="large-1000">6.22 MB · 1000 Hz · reliable-10 · 60 s</h2>
+    <div class="report-table-scroll" role="region" aria-labelledby="large-1000" tabindex="0">
+      <table class="result-table report-table">
+        <thead>
+        <tr>
+          <th scope="col">Middleware</th>
+          <th scope="col" class="planned-text">Planned p99 / ms</th>
+          <th scope="col" class="send-text">Send-time p99 / ms</th>
+          <th scope="col">p99 ratio</th>
+          <th scope="col">Scheduled</th>
+          <th scope="col">Attempted</th>
+          <th scope="col">Received</th>
+          <th scope="col">Never attempted</th>
+          <th scope="col">Total missing</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <th scope="row">Cyclone DDS</th>
+          <td class="planned-text">131.863</td>
+          <td class="send-text">130.813</td>
+          <td>1.01×</td>
+          <td>60,000</td>
+          <td>5,594</td>
+          <td>4,934</td>
+          <td>54,406</td>
+          <td>55,066</td>
+        </tr>
+        <tr>
+          <th scope="row">Fast DDS</th>
+          <td class="planned-text">46.781</td>
+          <td class="send-text">45.347</td>
+          <td>1.03×</td>
+          <td>60,000</td>
+          <td>6,517</td>
+          <td>5,891</td>
+          <td>53,483</td>
+          <td>54,109</td>
+        </tr>
+        <tr>
+          <th scope="row">Zenoh</th>
+          <td class="planned-text">82.130</td>
+          <td class="send-text">75.651</td>
+          <td>1.09×</td>
+          <td>60,000</td>
+          <td>4,590</td>
+          <td>4,429</td>
+          <td>55,410</td>
+          <td>55,571</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="report-notes" aria-labelledby="report-method">
+    <h2 id="report-method">Measurement notes</h2>
+    <p>Matched publisher and sequence, same received cohort; planned = receive entry - scheduled; send = receive entry - publish-call entry. Only receives before close. Same-host CLOCK_MONOTONIC; nearest-rank p99. No finite latency for a missing sample.</p>
+    <p>Never attempted = scheduled − attempted. Attempted but not received = attempted − received. Missing samples have no finite latency. Publisher-lag p99 uses all attempts. A ratio of quantiles is not a per-sample additive decomposition.</p>
+    <p>The C++ publisher and subscriber ran in a private loopback namespace with native RMW defaults on a shared desktop-class x86-64 WSL host. Conditions ran sequentially, one round each. The runs used no CPU pinning, and other host activity was uncontrolled.</p>
+    <p>The GUI monitored and recorded the Cyclone DDS and Fast DDS large-payload runs at 1,000 Hz. Zenoh used CLI collection. One image run at 100 Hz had a brief GUI inspection. The result-review footage was recorded after collection. The campaign covers local loopback performance.</p>
+    <p class="data-links">
+      <a data-download data-href="data/campaign.json" hidden>Summary and original-file hashes</a>
+      <a data-download data-href="data/campaign-ledger.csv.gz" hidden>Complete matched ledger</a>
+      <a href="SOURCES.md">Source map</a>
+    </p>
+  </section>
+</main>
+<footer class="wrap">
+  <span>AoII Bench</span>
+  <p class="figure-caption">This readable export is a page artifact derived from the native ledgers.</p>
+</footer>
+</body>
+</html>

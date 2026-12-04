@@ -1,0 +1,2 @@
+# Keep paper PDFs local, including files in docs subdirectories.
+/docs/**/*.[pP][dD][fF]
