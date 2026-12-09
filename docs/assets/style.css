@@ -76,6 +76,19 @@ picture{display:block}picture img{width:100%}#local-dataset{margin-top:12px;max-
   background: var(--surface);
 }
 
+.artifact-strip {
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.artifact-strip p {
+  margin: 0 auto;
+  padding-block: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
 .wordmark {
   display: inline-flex;
   align-items: center;
@@ -102,27 +115,6 @@ picture{display:block}picture img{width:100%}#local-dataset{margin-top:12px;max-
   gap: 12px;
   margin-bottom: 24px;
   padding-block: 26px;
-}
-
-.page-introduction .review-context {
-  display: grid;
-  gap: 3px;
-}
-
-.page-introduction .review-context p {
-  max-width: none;
-  margin: 0;
-  line-height: 1.4;
-}
-
-.page-introduction .review-status {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.page-introduction .paper-title {
-  color: var(--ink);
-  font-size: 15px;
 }
 
 .introduction h1 {
@@ -183,24 +175,56 @@ picture{display:block}picture img{width:100%}#local-dataset{margin-top:12px;max-
   font-weight: 620;
 }
 
-.page-introduction .intro-facts {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  gap: 4px 20px;
-  padding-top: 2px;
-  font-size: 14px;
+
+.explanation-section .section-heading {
+  margin-bottom: 20px;
 }
 
-.page-introduction .intro-facts > div {
-  display: inline-flex;
-  flex: none;
-  gap: 5px;
-  text-align: left;
+.explanation-section .section-heading p {
+  max-width: 920px;
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 16px;
 }
 
-.page-introduction .intro-facts dd {
+.explanation-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.explanation-cards article {
+  min-width: 0;
+  padding: 18px 20px;
+  background: var(--surface);
+  border-radius: 8px;
+}
+
+.explanation-cards h3 {
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+
+.explanation-cards p {
   margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.explanation-section + .measurement {
+  margin-top: clamp(56px, 7vw, 100px);
+}
+
+.tool-support {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+@media (max-width: 760px) {
+  .explanation-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .timeline-workbench {

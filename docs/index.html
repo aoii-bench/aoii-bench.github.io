@@ -15,19 +15,14 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="artifact-strip"><p class="wrap">Artifact for “Beyond Survivor Bias: Benchmarking ROS 2 Middleware by the Age of Incorrect Information” · Middleware 2027 submission, under double-blind review</p></div>
 <header class="site-header"><div class="wrap masthead"><a class="wordmark" href="#main"><img src="assets/mark.svg" width="28" height="28" alt="">AoII Bench</a><nav aria-label="Main navigation"><a href="#measurement">Measurement</a><a href="#tool">Tool</a><a href="#results">Results</a><a href="#guide">Documentation</a></nav><a class="source-link" href="#project">Project</a></div></header>
 <main id="main" class="wrap">
 <div class="introduction page-introduction">
- <div class="review-context"><p class="review-status">Artifact for ACM/IFIP Middleware 2027 submission · under double-blind review</p><p class="paper-title">Beyond Survivor Bias: Benchmarking ROS 2 Middleware by the Age of Incorrect Information</p></div>
  <h1>Fast messages can still leave robots waiting</h1>
  <div class="intro-copy">
-  <p>AoII Bench measures ROS 2 latency and Age of Incorrect Information (AoII), how long a subscriber lacks usable data.</p>
+  <p>Latency only counts the messages that arrived. AoII Bench also measures how long your robot runs on stale or missing data.</p>
  </div>
- <dl class="intro-facts">
-  <div><dt>ROS 2:</dt><dd>Humble · Jazzy</dd></div>
-  <div><dt>Interfaces:</dt><dd>CLI · desktop</dd></div>
-  <div><dt>Middleware:</dt><dd>Cyclone DDS · Fast DDS · Zenoh</dd></div>
- </dl>
 </div>
 
 <section id="robot-experiment" class="robot-experiment" aria-labelledby="robot-title">
@@ -61,9 +56,27 @@
  </div>
 </section>
 
+<section id="latency-limits" class="section explanation-section" aria-labelledby="latency-limits-title">
+ <div class="section-heading"><h2 id="latency-limits-title"><span class="section-number">2.</span> Why latency is not enough</h2></div>
+ <div class="explanation-cards">
+  <article><h3>Link outages</h3><p>When the link drops, nothing arrives. Latency gets no samples, so the gap disappears from the statistics.</p></article>
+  <article><h3>Loss bursts</h3><p>Lost messages are left out of latency. A run can lose many messages in a row and still report a low p99.</p></article>
+  <article><h3>Publication lag</h3><p>When the publisher falls behind, messages are late before they are sent. Latency measured from the send call hides it.</p></article>
+ </div>
+</section>
+
+<section id="application-wait" class="section explanation-section" aria-labelledby="application-wait-title">
+ <div class="section-heading"><h2 id="application-wait-title"><span class="section-number">3.</span> Measure what the application waits for</h2><p>AoII counts the time a subscriber holds information that is too old for its task. Each consumer has an age budget; time beyond it counts as incorrect.</p></div>
+ <div class="explanation-cards">
+  <article><h3>Selective</h3><p>Acts on the newest update only. Stale data shows up as tracking error.</p></article>
+  <article><h3>Reactive</h3><p>Must catch each event in time. Late data shows up as contacts with obstacles.</p></article>
+  <article><h3>Cumulative</h3><p>Needs every piece before it can act. Missing data shows up as waiting stops.</p></article>
+ </div>
+</section>
+
 <section id="measurement" class="measurement" aria-labelledby="measurement-title">
  <div class="section-intro">
-  <h2 id="measurement-title"><span class="section-number">2.</span> Measurement timeline</h2>
+  <h2 id="measurement-title"><span class="section-number">4.</span> Measurement timeline</h2>
   <p>Add a link outage and watch AoII rise while no updates arrive.</p>
  </div>
  <div class="timeline-workbench">
@@ -90,7 +103,7 @@
 </section>
 
 <section id="tool" class="section" aria-labelledby="tool-title">
- <div class="section-heading"><h2 id="tool-title"><span class="section-number">3.</span> Plan, run and inspect</h2></div>
+ <div class="section-heading"><h2 id="tool-title"><span class="section-number">5.</span> Plan, run and inspect</h2><p class="tool-support">Supports ROS 2 Humble · Jazzy | CLI · desktop | Cyclone DDS · Fast DDS · Zenoh</p></div>
  <div class="tool-showcase">
   <div class="tool-steps">
    <dl>
@@ -112,7 +125,7 @@
 </section>
 
 <section id="guide" class="section documentation" aria-labelledby="guide-title">
- <div class="section-heading"><h2 id="guide-title"><span class="section-number">4.</span> Use AoII Bench</h2></div>
+ <div class="section-heading"><h2 id="guide-title"><span class="section-number">6.</span> Use AoII Bench</h2></div>
  <div class="docs-layout"><nav class="docs-nav" role="tablist" aria-label="Documentation" aria-orientation="vertical"><button id="doc-install" role="tab" aria-selected="true" aria-controls="install" data-doc="install">Installation</button><button id="doc-quickstart" role="tab" aria-selected="false" aria-controls="quickstart" data-doc="quickstart">Local quick start</button><button id="doc-campaigns" role="tab" aria-selected="false" aria-controls="campaigns" data-doc="campaigns">Matrix campaigns</button><button id="doc-help" role="tab" aria-selected="false" aria-controls="help" data-doc="help">FAQ &amp; troubleshooting</button></nav>
  <div class="docs-content">
  <section id="install" role="tabpanel" aria-labelledby="doc-install">
@@ -220,7 +233,7 @@ cmake --build build -j 2
 </section>
 
 <section id="results" class="section" aria-labelledby="results-title">
- <div class="section-heading"><h2 id="results-title"><span class="section-number">5.</span> Measurements and results</h2></div>
+ <div class="section-heading"><h2 id="results-title"><span class="section-number">7.</span> Measurements and results</h2></div>
  <article id="measured-scatter" class="data-article measured-scatter" aria-labelledby="scatter-title">
   <div class="scatter-heading">
    <h3 id="scatter-title"><span class="result-number">①</span> Delivered-message p99 latency and mean AoII</h3>
@@ -325,9 +338,9 @@ cmake --build build -j 2
  </article>
 </section>
 
-<section id="scope" class="section scope"><h2><span class="section-number">6.</span> Choose the right experiment</h2><div><h3>Useful for</h3><ul><li>Comparing an RMW under your actual workload and QoS.</li><li>Finding publishers that miss their intended rate.</li><li>Testing wired and Wi-Fi behavior under declared conditions.</li><li>Tracking regressions with the same saved plan.</li></ul></div><div><h3>Limits</h3><ul><li>A local example cannot rank all middleware.</li><li>Independent-host latency needs calibrated clocks.</li><li>A configuration flag does not prove the transport used.</li><li>Finite measurements do not establish real-time guarantees.</li></ul></div></section>
+<section id="scope" class="section scope"><h2><span class="section-number">8.</span> Choose the right experiment</h2><div><h3>Useful for</h3><ul><li>Comparing an RMW under your actual workload and QoS.</li><li>Finding publishers that miss their intended rate.</li><li>Testing wired and Wi-Fi behavior under declared conditions.</li><li>Tracking regressions with the same saved plan.</li></ul></div><div><h3>Limits</h3><ul><li>A local example cannot rank all middleware.</li><li>Independent-host latency needs calibrated clocks.</li><li>A configuration flag does not prove the transport used.</li><li>Finite measurements do not establish real-time guarantees.</li></ul></div></section>
 <section id="project" class="section project">
- <h2><span class="section-number">7.</span> Project and contribution</h2>
+ <h2><span class="section-number">9.</span> Project and contribution</h2>
  <p>Contribute a workload, improve the docs, or share a campaign with its measurement conditions.</p>
  <a href="README.md#updating-results">How to include results</a>
 </section>
