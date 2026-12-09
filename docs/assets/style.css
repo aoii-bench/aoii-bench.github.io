@@ -76,6 +76,15 @@ picture{display:block}picture img{width:100%}#local-dataset{margin-top:12px;max-
   background: var(--surface);
 }
 
+.review-banner {
+  margin: 18px 0 0;
+  padding: 10px 14px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
 .wordmark {
   display: inline-flex;
   align-items: center;
@@ -632,29 +641,33 @@ button:not(.scatter-mark), select {
   font-weight: 650;
 }
 
+.tool-steps button {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-weight: 650;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 4px;
+}
+
+.tool-steps button:hover,
+.tool-steps button[aria-pressed="true"] {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
 .tool-steps dd {
   margin: 3px 0 0;
   color: var(--muted);
   font-size: 15px;
 }
 
-.tool-steps a,
-.tool-recording a {
+.tool-steps a {
   color: var(--accent);
-}
-
-.tool-recording video {
-  width: 100%;
-  height: auto;
-  max-height: 510px;
-  object-fit: contain;
-  border: 1px solid var(--rule);
-  border-radius: 8px;
-  background: var(--surface);
-}
-
-.tool-recording figcaption {
-  margin-top: 7px;
 }
 
 .tool-media {

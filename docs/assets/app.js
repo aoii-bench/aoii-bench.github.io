@@ -61,19 +61,11 @@ const gui={
     "caption": "Fresh native desktop capture. Explicit configurations stay separate from middleware defaults."
   }
 };
-function guiSelect(b){const g=gui[b.dataset.gui];$('#gui-image').src=g.src;$('#gui-image').alt=g.alt;$('#gui-full').href=g.src;$('#gui-caption').textContent=g.caption;$$('[data-gui]').forEach((t,i)=>{const active=t===b;t.id='gui-tab-'+t.dataset.gui;t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1;});$('#gui-panel').setAttribute('aria-labelledby',b.id);}
-$$('[data-gui]').forEach(b=>b.addEventListener('click',()=>guiSelect(b)));keyboardTabs('[data-gui]',guiSelect);guiSelect($('[data-gui="compare"]'));
+function guiSelect(b){const g=gui[b.dataset.gui];$('#gui-image').src=g.src;$('#gui-image').alt=g.alt;$('#gui-full').href=g.src;$('#gui-caption').textContent=g.caption;$$('[data-gui]').forEach(t=>{const active=t===b;t.id='gui-tab-'+t.dataset.gui;t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1;});$('#gui-panel').setAttribute('aria-labelledby',b.id);$$('[data-step]').forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.step===({hosts:'benchmark',reports:'compare',advanced:'benchmark'}[b.dataset.gui]||b.dataset.gui))));}
+$$('[data-gui]').forEach(b=>b.addEventListener('click',()=>guiSelect(b)));keyboardTabs('[data-gui]',guiSelect);
+$$('[data-step]').forEach(b=>b.addEventListener('click',()=>guiSelect($(`[data-gui="${b.dataset.step}"]`))));guiSelect($('[data-gui="benchmark"]'));
 const video=$('#hero-video');$('#video-toggle').addEventListener('click',async()=>{try{if(video.paused)await video.play();else video.pause();}catch(e){toast('Open the full recording in your media player.');}});
 function videoState(){$('#video-toggle').textContent=video.paused?'Play recorded run':'Pause recording';$('#video-toggle').setAttribute('aria-pressed',String(!video.paused));}video.addEventListener('play',videoState);video.addEventListener('pause',videoState);video.addEventListener('ended',videoState);
-const workflowVideo = $('#local-workflow-video');
-const workflowObserver = new IntersectionObserver(([entry]) => {
-  if (!entry.isIntersecting || entry.intersectionRatio < 0.4 || document.hidden) return;
-  workflowObserver.disconnect();
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    workflowVideo.play().catch(() => {});
-  }
-}, {threshold: 0.4});
-workflowObserver.observe(workflowVideo);
 
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) return;

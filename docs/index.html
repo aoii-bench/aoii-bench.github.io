@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="AoII Bench measures ROS 2 latency and how long an application goes without the information it needs.">
-  <meta name="color-scheme" content="light"><title>AoII Bench | ROS 2 middleware benchmark</title>
+  <meta name="description" content="Artifact page for a ROS 2 middleware benchmark paper under double-blind review at ACM/IFIP Middleware 2027.">
+  <meta name="color-scheme" content="light"><title>AoII Bench | Middleware 2027 review artifact</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css">
   <script src="config.js"></script><script defer src="data/timeline-model.js"></script>
   <script defer src="data/results.js"></script><script defer src="data/studio-traces.js"></script>
@@ -17,6 +17,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap masthead"><a class="wordmark" href="#main"><img src="assets/mark.svg" width="28" height="28" alt="">AoII Bench</a><nav aria-label="Main navigation"><a href="#measurement">Measurement</a><a href="#tool">Tool</a><a href="#results">Results</a><a href="#guide">Documentation</a></nav><a class="source-link" href="#project">Project</a></div></header>
 <main id="main" class="wrap">
+<p class="review-banner">Artifact page for the paper “Beyond Survivor Bias: Benchmarking ROS 2 Middleware by the Age of Incorrect Information”, under double-blind review at ACM/IFIP Middleware 2027.</p>
 <div class="introduction">
  <h1><span>AoII Bench:</span> Fast messages can still leave robots waiting</h1>
  <div class="intro-copy">
@@ -94,20 +95,18 @@
  <div class="tool-showcase">
   <div class="tool-steps">
    <dl>
-    <div><dt>Plan a campaign</dt><dd>Set workload, middleware and QoS.</dd></div>
-    <div><dt>Run the benchmark</dt><dd>Check the host and track progress.</dd></div>
-    <div><dt>Inspect the results</dt><dd>Review and export a report.</dd></div>
+    <div><dt><button type="button" data-step="benchmark" aria-controls="gui-panel" aria-pressed="true">Plan a campaign</button></dt><dd>Set workload, middleware and QoS.</dd></div>
+    <div><dt><button type="button" data-step="live" aria-controls="gui-panel" aria-pressed="false">Run the benchmark</button></dt><dd>Check the host and track progress.</dd></div>
+    <div><dt><button type="button" data-step="compare" aria-controls="gui-panel" aria-pressed="false">Inspect the results</button></dt><dd>Review and export a report.</dd></div>
    </dl>
    <a href="#quickstart">CLI quick start</a>
   </div>
-  <div class="tool-media">
-   <figure class="tool-recording">
-    <video id="local-workflow-video" controls muted playsinline preload="metadata" poster="assets/gui-results.png" width="1100" height="760" aria-label="Recorded local GUI campaign from setup through report export">
-     <source src="assets/gui-demo.mp4" type="video/mp4">
-     <a href="assets/gui-demo.mp4">Open the local recording</a>
-    </video>
-    <figcaption>Desktop recording · Local Jazzy IMU run. <a href="SOURCES.md#guided-local-workflow">Recording and scope</a></figcaption>
-   </figure>
+  <div id="desktop-guide" class="tool-media desktop-guide">
+   <h3>Desktop tour</h3>
+   <div class="desktop-tour"><div class="tour-head"><a id="gui-full" href="assets/gui-benchmark.webp">Open full image</a></div><div class="gui-tabs" role="tablist" aria-label="Desktop views"><button role="tab" aria-controls="gui-panel" aria-selected="true" data-gui="benchmark">Benchmark setup</button><button role="tab" aria-controls="gui-panel" aria-selected="false" data-gui="hosts">Hosts</button><button role="tab" aria-controls="gui-panel" aria-selected="false" data-gui="live">Live run</button><button role="tab" aria-controls="gui-panel" aria-selected="false" data-gui="compare">Results &amp; compare</button><button role="tab" aria-controls="gui-panel" aria-selected="false" data-gui="reports">Runs &amp; reports</button><button role="tab" aria-controls="gui-panel" aria-selected="false" data-gui="advanced">Advanced</button></div><div id="gui-panel" role="tabpanel" tabindex="0"><figure><img id="gui-image" src="assets/gui-benchmark.webp" width="1380" height="940" loading="lazy" alt="Native benchmark setup with workload and measurement target choices."><figcaption id="gui-caption"></figcaption></figure></div></div>
+   <h4>Publisher overload recording</h4>
+   <figure class="product-recording"><video id="hero-video" muted playsinline preload="none" poster="assets/studio-live.webp" aria-label="Actual Cyclone DDS overload in the native desktop"><source src="assets/studio-demo.webm" type="video/webm"></video><div class="video-bar"><button id="video-toggle" type="button" aria-pressed="false">Play recorded run</button><a href="assets/studio-full.webm">Full recording</a></div><figcaption>Cyclone DDS, 6.22 MB at 1,000 Hz. The publisher falls behind. <span class="preliminary">Preliminary</span></figcaption></figure>
+   <p><a href="README.md#desktop-capture-scope">Capture notes and measurement conditions</a></p>
    <p class="data-links"><a href="#local-campaign">Try the browser walkthrough</a></p>
   </div>
  </div>
@@ -115,7 +114,7 @@
 
 <section id="guide" class="section documentation" aria-labelledby="guide-title">
  <div class="section-heading"><h2 id="guide-title"><span class="section-number">4.</span> Use AoII Bench</h2></div>
- <div class="docs-layout"><nav class="docs-nav" role="tablist" aria-label="Documentation" aria-orientation="vertical"><button id="doc-install" role="tab" aria-selected="true" aria-controls="install" data-doc="install">Installation</button><button id="doc-quickstart" role="tab" aria-selected="false" aria-controls="quickstart" data-doc="quickstart">Local quick start</button><button id="doc-campaigns" role="tab" aria-selected="false" aria-controls="campaigns" data-doc="campaigns">Matrix campaigns</button><button id="doc-desktop" role="tab" aria-selected="false" aria-controls="desktop-guide" data-doc="desktop-guide">Desktop tour</button><button id="doc-help" role="tab" aria-selected="false" aria-controls="help" data-doc="help">FAQ &amp; troubleshooting</button></nav>
+ <div class="docs-layout"><nav class="docs-nav" role="tablist" aria-label="Documentation" aria-orientation="vertical"><button id="doc-install" role="tab" aria-selected="true" aria-controls="install" data-doc="install">Installation</button><button id="doc-quickstart" role="tab" aria-selected="false" aria-controls="quickstart" data-doc="quickstart">Local quick start</button><button id="doc-campaigns" role="tab" aria-selected="false" aria-controls="campaigns" data-doc="campaigns">Matrix campaigns</button><button id="doc-help" role="tab" aria-selected="false" aria-controls="help" data-doc="help">FAQ &amp; troubleshooting</button></nav>
  <div class="docs-content">
  <section id="install" role="tabpanel" aria-labelledby="doc-install">
   <h3>Build from source</h3>
@@ -182,13 +181,6 @@ cmake --build build -j 2
 
 "$BENCH_CLI" compare results/a/report.html \
   results/b/report.html --output comparison.html</code></pre></div><p>Set <code>HOST_ID_A</code> and <code>HOST_ID_B</code> to registered host IDs before use. The CLI requires <code>mesh-run --plan</code>. Remote execution was not exercised for this page.</p><dl class="artifacts"><div><dt>Plan JSON</dt><dd>The intended conditions and schedule.</dd></div><div><dt>Sender / receiver CSV</dt><dd>The recorded attempt and reception events.</dd></div><div><dt>Summary JSON</dt><dd>Counts, metrics and execution quality.</dd></div><div><dt>HTML report</dt><dd>Results with their measurement boundary.</dd></div></dl></section>
- <section id="desktop-guide" class="desktop-guide" role="tabpanel" aria-labelledby="doc-desktop" hidden>
-  <h3>Desktop tour</h3>
-  <div class="desktop-tour"><div class="tour-head"><a id="gui-full" href="assets/studio-live.webp">Open full image</a></div><div class="gui-tabs" role="tablist" aria-label="Desktop views"><button role="tab" aria-controls="gui-panel" aria-selected="true" data-gui="live">Live run</button><button role="tab" aria-controls="gui-panel" aria-selected="false" data-gui="compare">Results &amp; compare</button><button role="tab" aria-controls="gui-panel" aria-selected="false" data-gui="reports">Runs &amp; reports</button><button role="tab" aria-controls="gui-panel" aria-selected="false" data-gui="benchmark">Benchmark setup</button><button role="tab" aria-controls="gui-panel" aria-selected="false" data-gui="hosts">Hosts</button><button role="tab" aria-controls="gui-panel" aria-selected="false" data-gui="advanced">Advanced</button></div><div id="gui-panel" role="tabpanel" tabindex="0"><figure><img id="gui-image" src="assets/studio-live.webp" width="1380" height="940" loading="lazy" alt="Completed local campaign with paired latency and missing-sample plots"><figcaption id="gui-caption"></figcaption></figure></div></div>
-  <h4>Publisher overload recording</h4>
-  <figure class="product-recording"><video id="hero-video" muted playsinline preload="none" poster="assets/studio-live.webp" aria-label="Actual Cyclone DDS overload in the native desktop"><source src="assets/studio-demo.webm" type="video/webm"></video><div class="video-bar"><button id="video-toggle" type="button" aria-pressed="false">Play recorded run</button><a href="assets/studio-full.webm">Full recording</a></div><figcaption>Cyclone DDS, 6.22 MB at 1,000 Hz. The publisher falls behind. <span class="preliminary">Preliminary</span></figcaption></figure>
-  <p><a href="README.md#desktop-capture-scope">Capture notes and measurement conditions</a></p>
- </section>
  <section id="help" role="tabpanel" aria-labelledby="doc-help">
   <div class="help-grid">
    <div>

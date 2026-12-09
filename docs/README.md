@@ -4,7 +4,7 @@ Open `index.html` directly from disk. All scripts, styles, diagrams, captures an
 
 ## Page layout
 
-`DESIGN.md` describes the page layout. The page introduces the measurement boundary, shows the native product, provides documentation tabs, then presents distinct measured cohorts. The page uses system sans-serif fonts and a navy and cobalt palette. No font package is required. RMW names are alphabetical, markers have equal visual weight, and the page does not rank implementations.
+`DESIGN.md` describes the page layout. A review-artifact banner precedes the introduction. Section 3 shows the native desktop tour: the three workflow steps select Benchmark setup, Live run and Results & compare, while adjacent tabs expose Hosts, Runs & reports and Advanced. The existing overload recording follows the viewer. Section 4 contains installation, quick start, campaigns and troubleshooting. The browser walkthrough remains a separate practice flow. The page uses system sans-serif fonts and a navy and cobalt palette. No font package is required. RMW names are alphabetical, markers have equal visual weight, and the page does not rank implementations.
 
 The interactive timeline is an **illustrative model** with one time axis for scheduled events, both latency readings and AoII. `data/timeline-model.json` records every model parameter; its JavaScript companion loads from disk. `assets/model.js` computes the schedule, skipped publications, loss bursts, link outages, periodic observations, latency and AoII from one set of records. The correctness rule is explicitly disclosed. The actual campaign below remains a separate dataset. Neither a missing sample nor an unobserved application outcome becomes a zero-latency observation.
 
@@ -40,7 +40,7 @@ Leave it `false` until the owner decides on publication. Raw data/transcript/mod
 - `assets/model.js`, `assets/timeline.js`, `data/timeline-model.*`: interactive model.
 - `assets/figures/`, `data/figure-study.*`, `data/distributions.*`: adapted data figures and their inputs.
 - `assets/studio-*.webp`, `gui-*.webp`: fresh native desktop captures with a completed campaign loaded where applicable.
-- `assets/studio-demo.webm`, `studio-full.webm`: actual live Cyclone DDS overload plus a timed sequence of completed GUI states, without audio. The hero uses the clean live clip; the full file adds the completed result review.
+- `assets/studio-demo.webm`, `studio-full.webm`: actual live Cyclone DDS overload plus a timed sequence of completed GUI states, without audio. Section 3 uses the clean live clip; the full file adds the completed result review.
 - `data/campaign.json`: all measured conditions, definitions and original-file hashes.
 - `data/campaign-ledger.csv.gz`: every eligible publication attempt and its first matched receive, with timestamps relative to the measurement origin. Empty receive fields mean no eligible reception.
 - `data/studio-traces.js`: actual extrema retained in time buckets for responsive plotting. Statistics use every eligible sample.
@@ -94,7 +94,7 @@ The development copy supplies the actual Tk application. All main views and setu
 
 There was no usable WSLg display socket in this environment. Captures therefore use an isolated Xvfb display in private user/mount/network/UTS namespaces. The capture host is `bench-a`; displayed account is `ubuntu`; application HOME and XDG state/config/data/cache/log paths stay inside the authorized development copy. Privacy mode hides operational addresses and host labels. Pairing previews are disabled in privacy mode so neutral placeholders cannot silently become connection settings. No opaque image masks are used.
 
-The hero is an actual live measurement interval. The full video adds a timed screenshot sequence of the completed native GUI, with each state held for four seconds. Original chart values and their source condition remain visible. Cut intervals and capture phases are recorded in `data/studio-capture.json`; no chart value is synthesized. Every shipped raster and every decoded video frame is scanned for identifying text; exact duplicate frames may reuse the same OCR result. Contact sheets and full-size key frames are also visually reviewed. OCR is an aid, not a guarantee that arbitrary text can never be missed.
+The Section 3 overload recording is an actual live measurement interval. The full video adds a timed screenshot sequence of the completed native GUI, with each state held for four seconds. Original chart values and their source condition remain visible. Cut intervals and capture phases are recorded in `data/studio-capture.json`; no chart value is synthesized. Every shipped raster and every decoded video frame is scanned for identifying text; exact duplicate frames may reuse the same OCR result. Contact sheets and full-size key frames are also visually reviewed. OCR is an aid, not a guarantee that arbitrary text can never be missed.
 
 For normal interactive use:
 
