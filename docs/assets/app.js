@@ -7,7 +7,7 @@ const order=['Cyclone DDS','Fast DDS','Zenoh'],alphabetical=(a,b)=>a.rmw.localeC
 function toast(s){$('#toast').textContent=s;$('#toast').classList.add('visible');clearTimeout(window.toastTimeout);window.toastTimeout=setTimeout(()=>$('#toast').classList.remove('visible'),1800);}
 function downloads(){const enabled=window.AOII_BENCH_CONFIG?.DATA_DOWNLOADS===true;$$('[data-download]').forEach(a=>{a.hidden=!enabled;if(enabled)a.href=a.dataset.href;else a.removeAttribute('href');if(a.dataset.unavailable==='true'){a.hidden=true;a.removeAttribute('href');}});}
 $$('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const value=document.getElementById(b.dataset.copy).textContent;try{try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(value);}catch(e){const t=document.createElement('textarea');t.value=value;t.style.cssText='position:fixed;left:0;top:0;opacity:0';document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)throw Error();}b.textContent='Copied';b.focus();toast('Command copied');setTimeout(()=>b.textContent='Copy',1600);}catch(e){toast('Select and copy the command text.');}}));
-function keyboardTabs(selector,select){const buttons=$$(selector);buttons.forEach((b,i)=>b.addEventListener('keydown',e=>{let n;if(['ArrowRight','ArrowDown'].includes(e.key))n=(i+1)%buttons.length;if(['ArrowLeft','ArrowUp'].includes(e.key))n=(i+buttons.length-1)%buttons.length;if(e.key==='Home')n=0;if(e.key==='End')n=buttons.length-1;if(n!==undefined){e.preventDefault();select(buttons[n]);buttons[n].focus();}}));}
+function keyboardTabs(selector,select){const buttons=$$(selector);buttons.forEach(b=>b.addEventListener('keydown',e=>{const visible=buttons.filter(t=>!t.hidden),i=visible.indexOf(b);let n;if(['ArrowRight','ArrowDown'].includes(e.key))n=(i+1)%visible.length;if(['ArrowLeft','ArrowUp'].includes(e.key))n=(i+visible.length-1)%visible.length;if(e.key==='Home')n=0;if(e.key==='End')n=visible.length-1;if(n!==undefined){e.preventDefault();select(visible[n]);visible[n].focus();}}));}
 function docSelect(b){$$('[data-doc]').forEach(t=>{const active=t===b;t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1;document.getElementById(t.dataset.doc).hidden=!active;});}
 $$('[data-doc]').forEach(b=>b.addEventListener('click',()=>docSelect(b)));keyboardTabs('[data-doc]',docSelect);docSelect($('#doc-install'));
 function showDocTarget(id) {
@@ -72,7 +72,15 @@ const gui={
     "caption": "Fresh native desktop capture. Explicit configurations stay separate from middleware defaults."
   }
 };
-function guiSelect(b){const g=gui[b.dataset.gui];$('#gui-image').src=g.src;$('#gui-image').alt=g.alt;$('#gui-full').href=g.src;$('#gui-caption').textContent=g.caption;$$('[data-gui]').forEach(t=>{const active=t===b;t.id='gui-tab-'+t.dataset.gui;t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1;});$('#gui-panel').setAttribute('aria-labelledby',b.id);$$('[data-step]').forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.step===({hosts:'benchmark',reports:'compare',advanced:'benchmark'}[b.dataset.gui]||b.dataset.gui))));}
+const guiStage={benchmark:'benchmark',hosts:'benchmark',live:'live',compare:'compare',reports:'compare',advanced:'compare'};
+function guiSelect(b){
+  const view=b.dataset.gui,stage=guiStage[view],g=gui[view],tabs=$('.desktop-guide .gui-tabs');
+  $('#gui-image').src=g.src;$('#gui-image').alt=g.alt;$('#gui-full').href=g.src;$('#gui-caption').textContent=g.caption;
+  tabs.hidden=stage==='live';tabs.dataset.stage=stage;
+  $$('[data-gui]').forEach(t=>{const active=t===b&&stage!=='live';t.hidden=stage==='live'||guiStage[t.dataset.gui]!==stage;t.id='gui-tab-'+t.dataset.gui;t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1;});
+  $('#gui-panel').setAttribute('aria-labelledby',stage==='live'?'tool-step-run':b.id);
+  $$('[data-step]').forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.step===stage)));
+}
 $$('[data-gui]').forEach(b=>b.addEventListener('click',()=>guiSelect(b)));keyboardTabs('[data-gui]',guiSelect);
 $$('[data-step]').forEach(b=>b.addEventListener('click',()=>guiSelect($(`[data-gui="${b.dataset.step}"]`))));guiSelect($('[data-gui="benchmark"]'));
 const video=$('#hero-video');$('#video-toggle').addEventListener('click',async()=>{try{if(video.paused)await video.play();else video.pause();}catch(e){toast('Open the full recording in your media player.');}});
