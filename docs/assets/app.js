@@ -12,6 +12,11 @@ function docSelect(b){$$('[data-doc]').forEach(t=>{const active=t===b;t.setAttri
 $$('[data-doc]').forEach(b=>b.addEventListener('click',()=>docSelect(b)));keyboardTabs('[data-doc]',docSelect);docSelect($('#doc-install'));
 function showDocTarget(id) {
   const target = document.getElementById(id);
+  const supplementary = target?.closest('#supplementary-results');
+  if (supplementary) {
+    supplementary.open = true;
+    return target;
+  }
   const panel = target?.closest('.docs-content > [role="tabpanel"]');
   if (!panel?.hidden) return;
   docSelect(document.getElementById(panel.getAttribute('aria-labelledby')));
@@ -19,9 +24,15 @@ function showDocTarget(id) {
 }
 function docHash(){showDocTarget(location.hash.slice(1))?.scrollIntoView();}
 window.addEventListener('hashchange',docHash);docHash();
+window.addEventListener('load', () => {
+  if (document.getElementById(location.hash.slice(1))?.closest('#supplementary-results')) docHash();
+});
 document.addEventListener('click', event => {
   const anchor = event.target.closest('a[href^="#"]');
-  if (anchor) showDocTarget(anchor.hash.slice(1));
+  if (anchor) {
+    const target = showDocTarget(anchor.hash.slice(1));
+    if (target?.closest('#supplementary-results')) requestAnimationFrame(() => target.scrollIntoView());
+  }
 });
 const gui={
   "live": {
@@ -187,6 +198,9 @@ function renderObserver(){const rows=observer.conditions.filter(r=>[r.platform,r
 $('#observer-condition').addEventListener('change',renderObserver);
 const extraRuns=data.runs.filter(r=>r.metric!=='paired_latency'&&r.id!==wireless.id);
 if(extraRuns.length){const target=$('#additional-results');target.hidden=false;target.innerHTML='<h3>Additional measured datasets</h3>'+extraRuns.map(r=>'<h4>'+esc(r.label)+'</h4><p>'+esc(r.date+' · '+r.subtitle)+'</p><p>'+esc(r.conditions.join('. '))+'</p>'+table(['Middleware','Planned p99 (ms)','Received','Scheduled'],[...r.rows].sort(alphabetical).map(row=>`<tr><td>${esc(row.rmw)}</td><td>${fmt(row.planned_p99_ms,3)}</td><td>${fmt(row.received,0)}</td><td>${fmt(row.scheduled,0)}</td></tr>`),r.label)+'<p>'+esc(r.table_note+' '+r.caveat)+'</p><p><a data-download data-href="'+esc(r.data_file)+'" hidden>Download dataset</a></p>').join('');}
-window.addEventListener('beforeprint',()=>{printing=true;wirelessView();renderObserver();});
-window.addEventListener('afterprint',()=>{printing=false;wirelessView();renderObserver();});
+const supplementaryDetails=$('#supplementary-results');
+supplementaryDetails.addEventListener('toggle',()=>{if(supplementaryDetails.open)requestAnimationFrame(()=>{wirelessView();renderObserver();});});
+let supplementaryOpenBeforePrint=null;
+window.addEventListener('beforeprint',()=>{if(supplementaryOpenBeforePrint===null)supplementaryOpenBeforePrint=supplementaryDetails.open;supplementaryDetails.open=true;printing=true;wirelessView();renderObserver();});
+window.addEventListener('afterprint',()=>{printing=false;if(supplementaryOpenBeforePrint!==null)supplementaryDetails.open=supplementaryOpenBeforePrint;supplementaryOpenBeforePrint=null;wirelessView();renderObserver();});
 setupConditions();showLocalView();wirelessView();renderObserver();downloads();window.addEventListener('resize',()=>{wirelessView();renderObserver();});

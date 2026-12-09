@@ -18,7 +18,8 @@ picture{display:block}picture img{width:100%}#local-dataset{margin-top:12px;max-
 
 .terminal-demo {
   position: relative;
-  max-width: 700px;
+  width: 100%;
+  max-width: none;
   margin: 22px 0;
   border-radius: 12px;
   background: #222327;
@@ -26,6 +27,7 @@ picture{display:block}picture img{width:100%}#local-dataset{margin-top:12px;max-
 
 .terminal-demo img {
   display: block;
+  width: 100%;
   height: auto;
 }
 
@@ -76,19 +78,6 @@ picture{display:block}picture img{width:100%}#local-dataset{margin-top:12px;max-
   background: var(--surface);
 }
 
-.artifact-strip {
-  border-bottom: 1px solid var(--rule);
-  background: var(--paper);
-}
-
-.artifact-strip p {
-  margin: 0 auto;
-  padding-block: 6px;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.4;
-}
-
 .wordmark {
   display: inline-flex;
   align-items: center;
@@ -112,9 +101,27 @@ picture{display:block}picture img{width:100%}#local-dataset{margin-top:12px;max-
 }
 
 .page-introduction {
-  gap: 12px;
+  gap: 10px;
   margin-bottom: 24px;
   padding-block: 26px;
+}
+
+.page-introduction .intro-label {
+  max-width: none;
+  margin: 0;
+  color: var(--accent);
+  font-size: 22px;
+  font-weight: 720;
+  line-height: 1.2;
+}
+
+.page-introduction .artifact-note {
+  max-width: none;
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: break-word;
 }
 
 .introduction h1 {
@@ -218,6 +225,10 @@ picture{display:block}picture img{width:100%}#local-dataset{margin-top:12px;max-
   margin: 8px 0 0;
   color: var(--muted);
   font-size: 15px;
+}
+
+#install > p:nth-of-type(-n+4) {
+  margin-bottom: 10px;
 }
 
 @media (max-width: 760px) {
@@ -484,7 +495,7 @@ picture{display:block}picture img{width:100%}#local-dataset{margin-top:12px;max-
   }
 }
 
-.measured-scatter{--point:#36568d;--point-active:var(--accent)}
+.measured-scatter{--point:#36568d;--point-active:#c6283e}
 .scatter-heading p{margin:8px 0 20px;color:var(--muted)}
 .scatter-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
 .scatter-filters label{display:grid;gap:4px;font-size:15px;min-width:0}
@@ -554,6 +565,28 @@ button:not(.scatter-mark), select {
 
 .result-intro {
   margin: 8px 0 18px;
+}
+
+.supplementary-results {
+  margin-top: 32px;
+}
+
+.supplementary-results summary {
+  cursor: pointer;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -.015em;
+}
+
+.supplementary-results[open] summary {
+  margin-bottom: 20px;
+}
+
+@media (max-width: 760px) {
+  .supplementary-results summary {
+    font-size: 16px;
+  }
 }
 
 .observer-filter {
@@ -764,6 +797,11 @@ button:not(.scatter-mark), select {
 .desktop-guide .desktop-tour {
   display: block;
   margin: 0 0 10px;
+}
+
+#gui-full {
+  display: block;
+  cursor: zoom-in;
 }
 
 .desktop-guide .gui-tabs {

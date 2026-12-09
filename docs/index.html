@@ -15,14 +15,15 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="artifact-strip"><p class="wrap">Artifact for “Beyond Survivor Bias: Benchmarking ROS 2 Middleware by the Age of Incorrect Information” · Middleware 2027 submission, under double-blind review</p></div>
 <header class="site-header"><div class="wrap masthead"><a class="wordmark" href="#main"><img src="assets/mark.svg" width="28" height="28" alt="">AoII Bench</a><nav aria-label="Main navigation"><a href="#measurement">Measurement</a><a href="#tool">Tool</a><a href="#results">Results</a><a href="#guide">Documentation</a></nav><a class="source-link" href="#project">Project</a></div></header>
 <main id="main" class="wrap">
 <div class="introduction page-introduction">
+ <p class="intro-label">AoII Bench</p>
  <h1>Fast messages can still leave robots waiting</h1>
  <div class="intro-copy">
   <p>Latency only counts the messages that arrived. AoII Bench also measures how long your robot runs on stale or missing data.</p>
  </div>
+ <p class="artifact-note">Artifact for “Beyond Survivor Bias: Benchmarking ROS 2 Middleware by the Age of Incorrect Information” · Middleware 2027 submission, under double-blind review</p>
 </div>
 
 <section id="robot-experiment" class="robot-experiment" aria-labelledby="robot-title">
@@ -59,18 +60,18 @@
 <section id="latency-limits" class="section explanation-section" aria-labelledby="latency-limits-title">
  <div class="section-heading"><h2 id="latency-limits-title"><span class="section-number">2.</span> Why latency is not enough</h2></div>
  <div class="explanation-cards">
-  <article><h3>Link outages</h3><p>When the link drops, nothing arrives. Latency gets no samples, so the gap disappears from the statistics.</p></article>
-  <article><h3>Loss bursts</h3><p>Lost messages are left out of latency. A run can lose many messages in a row and still report a low p99.</p></article>
-  <article><h3>Publication lag</h3><p>When the publisher falls behind, messages are late before they are sent. Latency measured from the send call hides it.</p></article>
+  <article><h3>Link outages</h3><p>When the link drops, nothing arrives.<br>Latency gets no samples, so the gap disappears from the statistics.</p></article>
+  <article><h3>Loss bursts</h3><p>Lost messages are left out of latency.<br>A run can lose many messages in a row and still report a low p99.</p></article>
+  <article><h3>Publication lag</h3><p>When the publisher falls behind, messages are late before they are sent.<br>Latency measured from the send call hides it.</p></article>
  </div>
 </section>
 
 <section id="application-wait" class="section explanation-section" aria-labelledby="application-wait-title">
- <div class="section-heading"><h2 id="application-wait-title"><span class="section-number">3.</span> Measure what the application waits for</h2><p>AoII counts the time a subscriber holds information that is too old for its task. Each consumer has an age budget; time beyond it counts as incorrect.</p></div>
+ <div class="section-heading"><h2 id="application-wait-title"><span class="section-number">3.</span> Measure what the application waits for</h2><p>Each consumer has an age budget.<br>Time beyond it counts as incorrect.</p></div>
  <div class="explanation-cards">
-  <article><h3>Selective</h3><p>Acts on the newest update only. Stale data shows up as tracking error.</p></article>
-  <article><h3>Reactive</h3><p>Must catch each event in time. Late data shows up as contacts with obstacles.</p></article>
-  <article><h3>Cumulative</h3><p>Needs every piece before it can act. Missing data shows up as waiting stops.</p></article>
+  <article><h3>Selective</h3><p>Acts on the newest update only.<br>Stale data shows up as tracking error.</p></article>
+  <article><h3>Reactive</h3><p>Must catch each event in time.<br>Late data shows up as contacts with obstacles.</p></article>
+  <article><h3>Cumulative</h3><p>Needs every piece before it can act.<br>Missing data shows up as waiting stops.</p></article>
  </div>
 </section>
 
@@ -115,7 +116,7 @@
   </div>
   <div id="desktop-guide" class="tool-media desktop-guide">
    <h3>Desktop tour</h3>
-   <div class="desktop-tour"><div class="tour-head"><a id="gui-full" href="assets/gui-benchmark.webp">Open full image</a></div><div class="gui-tabs" role="tablist" aria-label="Desktop views"><button role="tab" aria-controls="gui-panel" aria-selected="true" data-gui="benchmark">Benchmark setup</button><button role="tab" aria-controls="gui-panel" aria-selected="false" data-gui="hosts">Hosts</button><button role="tab" aria-controls="gui-panel" aria-selected="false" data-gui="live">Live run</button><button role="tab" aria-controls="gui-panel" aria-selected="false" data-gui="compare">Results &amp; compare</button><button role="tab" aria-controls="gui-panel" aria-selected="false" data-gui="reports">Runs &amp; reports</button><button role="tab" aria-controls="gui-panel" aria-selected="false" data-gui="advanced">Advanced</button></div><div id="gui-panel" role="tabpanel" tabindex="0"><figure><img id="gui-image" src="assets/gui-benchmark.webp" width="1380" height="940" loading="lazy" alt="Native benchmark setup with workload and measurement target choices."><figcaption id="gui-caption"></figcaption></figure></div></div>
+   <div class="desktop-tour"><div class="gui-tabs" role="tablist" aria-label="Desktop views"><button role="tab" aria-controls="gui-panel" aria-selected="true" data-gui="benchmark">Benchmark setup</button><button role="tab" aria-controls="gui-panel" aria-selected="false" data-gui="hosts">Hosts</button><button role="tab" aria-controls="gui-panel" aria-selected="false" data-gui="live">Live run</button><button role="tab" aria-controls="gui-panel" aria-selected="false" data-gui="compare">Results &amp; compare</button><button role="tab" aria-controls="gui-panel" aria-selected="false" data-gui="reports">Runs &amp; reports</button><button role="tab" aria-controls="gui-panel" aria-selected="false" data-gui="advanced">Advanced</button></div><div id="gui-panel" role="tabpanel" tabindex="0"><figure><a id="gui-full" href="assets/gui-benchmark.webp" target="_blank" rel="noopener" aria-label="Open full desktop image"><img id="gui-image" src="assets/gui-benchmark.webp" width="1380" height="940" loading="lazy" alt="Native benchmark setup with workload and measurement target choices."></a><figcaption id="gui-caption"></figcaption></figure></div></div>
    <h4>Publisher overload recording</h4>
    <figure class="product-recording"><video id="hero-video" muted playsinline preload="none" poster="assets/studio-live.webp" aria-label="Actual Cyclone DDS overload in the native desktop"><source src="assets/studio-demo.webm" type="video/webm"></video><div class="video-bar"><button id="video-toggle" type="button" aria-pressed="false">Play recorded run</button><a href="assets/studio-full.webm">Full recording</a></div><figcaption>Cyclone DDS, 6.22 MB at 1,000 Hz. The publisher falls behind. <span class="preliminary">Preliminary</span></figcaption></figure>
    <p><a href="README.md#desktop-capture-scope">Capture notes and measurement conditions</a></p>
@@ -338,14 +339,8 @@ cmake --build build -j 2
  </article>
 </section>
 
-<section id="scope" class="section scope"><h2><span class="section-number">8.</span> Choose the right experiment</h2><div><h3>Useful for</h3><ul><li>Comparing an RMW under your actual workload and QoS.</li><li>Finding publishers that miss their intended rate.</li><li>Testing wired and Wi-Fi behavior under declared conditions.</li><li>Tracking regressions with the same saved plan.</li></ul></div><div><h3>Limits</h3><ul><li>A local example cannot rank all middleware.</li><li>Independent-host latency needs calibrated clocks.</li><li>A configuration flag does not prove the transport used.</li><li>Finite measurements do not establish real-time guarantees.</li></ul></div></section>
-<section id="project" class="section project">
- <h2><span class="section-number">9.</span> Project and contribution</h2>
- <p>Contribute a workload, improve the docs, or share a campaign with its measurement conditions.</p>
- <a href="README.md#updating-results">How to include results</a>
-</section>
-<section id="supplementary-results" class="section" aria-labelledby="supplementary-title">
- <div class="section-heading"><h2 id="supplementary-title">Supplementary results</h2></div>
+<details id="supplementary-results" class="section supplementary-results">
+ <summary>More results</summary>
  <article id="historical-wifi" class="data-article" aria-labelledby="historical-wifi-title">
   <h3 id="historical-wifi-title">Historical Wi-Fi observations</h3>
   <p class="result-intro">These Humble Wi-Fi trials used 1280 × 720 RGB8 at 30 Hz with reliable QoS and Keep Last 10.<br>Cyclone DDS delivered all 326 attempted samples out of 1,800 scheduled.</p>
@@ -384,7 +379,14 @@ cmake --build build -j 2
   </p>
  </article>
  <article id="additional-results" class="data-article" hidden></article>
+</details>
+<section id="scope" class="section scope"><h2><span class="section-number">8.</span> Choose the right experiment</h2><div><h3>Useful for</h3><ul><li>Comparing an RMW under your actual workload and QoS.</li><li>Finding publishers that miss their intended rate.</li><li>Testing wired and Wi-Fi behavior under declared conditions.</li><li>Tracking regressions with the same saved plan.</li></ul></div><div><h3>Limits</h3><ul><li>A local example cannot rank all middleware.</li><li>Independent-host latency needs calibrated clocks.</li><li>A configuration flag does not prove the transport used.</li><li>Finite measurements do not establish real-time guarantees.</li></ul></div></section>
+<section id="project" class="section project">
+ <h2><span class="section-number">9.</span> Project and contribution</h2>
+ <p>Contribute a workload, improve the docs, or share a campaign with its measurement conditions.</p>
+ <a href="README.md#updating-results">How to include results</a>
 </section>
+
 </main>
 <footer class="wrap"><span>AoII Bench</span><nav aria-label="Page information"><a href="README.md">Page notes</a><a href="SOURCES.md">Sources</a><a href="DESIGN.md">Design</a><a href="#guide">Documentation</a></nav></footer>
 <div id="toast" role="status" aria-live="polite"></div>
