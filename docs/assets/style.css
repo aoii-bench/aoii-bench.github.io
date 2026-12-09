@@ -78,6 +78,30 @@ picture{display:block}picture img{width:100%}#local-dataset{margin-top:12px;max-
   background: var(--surface);
 }
 
+.artifact-status {
+  border-bottom: 1px solid var(--rule);
+  background: #f2f4f7;
+}
+
+.artifact-status p {
+  margin-block: 0;
+  padding-block: 5px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+@media print {
+  .artifact-status {
+    background: white;
+  }
+
+  .artifact-status p {
+    padding-block: 4pt;
+    font-size: 9pt;
+  }
+}
+
 .wordmark {
   display: inline-flex;
   align-items: center;
