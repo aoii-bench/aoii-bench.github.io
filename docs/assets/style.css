@@ -79,14 +79,14 @@ picture{display:block}picture img{width:100%}#local-dataset{margin-top:12px;max-
 }
 
 .artifact-status {
-  border-bottom: 1px solid var(--rule);
-  background: #f2f4f7;
+  border-bottom: 1px solid #d3d7db;
+  background: #e9ecef;
 }
 
 .artifact-status p {
   margin-block: 0;
   padding-block: 5px;
-  color: var(--muted);
+  color: #333;
   font-size: 13px;
   line-height: 1.4;
 }
