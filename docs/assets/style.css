@@ -76,15 +76,6 @@ picture{display:block}picture img{width:100%}#local-dataset{margin-top:12px;max-
   background: var(--surface);
 }
 
-.review-banner {
-  margin: 18px 0 0;
-  padding: 10px 14px;
-  background: var(--surface);
-  color: var(--ink);
-  font-size: 14px;
-  line-height: 1.45;
-}
-
 .wordmark {
   display: inline-flex;
   align-items: center;
@@ -107,6 +98,33 @@ picture{display:block}picture img{width:100%}#local-dataset{margin-top:12px;max-
   background: var(--surface);
 }
 
+.page-introduction {
+  gap: 12px;
+  margin-bottom: 24px;
+  padding-block: 26px;
+}
+
+.page-introduction .review-context {
+  display: grid;
+  gap: 3px;
+}
+
+.page-introduction .review-context p {
+  max-width: none;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.page-introduction .review-status {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.page-introduction .paper-title {
+  color: var(--ink);
+  font-size: 15px;
+}
+
 .introduction h1 {
   font-size: clamp(28px, 3.45vw, 49px);
   line-height: 1.12;
@@ -115,11 +133,8 @@ picture{display:block}picture img{width:100%}#local-dataset{margin-top:12px;max-
   max-width: 33ch;
 }
 
-.introduction h1 span {
-  display: block;
-  margin-bottom: 5px;
-  color: var(--accent);
-  font-size: .8em;
+.page-introduction h1 {
+  max-width: none;
 }
 
 .introduction .intro-copy {
@@ -135,6 +150,11 @@ picture{display:block}picture img{width:100%}#local-dataset{margin-top:12px;max-
 
 .introduction .intro-copy p + p {
   margin-top: 7px;
+}
+
+.page-introduction .intro-copy p {
+  max-width: none;
+  font-size: 17px;
 }
 
 .intro-facts {
@@ -161,6 +181,26 @@ picture{display:block}picture img{width:100%}#local-dataset{margin-top:12px;max-
 .intro-facts dd {
   margin: 2px 0 0;
   font-weight: 620;
+}
+
+.page-introduction .intro-facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 4px 20px;
+  padding-top: 2px;
+  font-size: 14px;
+}
+
+.page-introduction .intro-facts > div {
+  display: inline-flex;
+  flex: none;
+  gap: 5px;
+  text-align: left;
+}
+
+.page-introduction .intro-facts dd {
+  margin: 0;
 }
 
 .timeline-workbench {

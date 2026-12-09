@@ -8,7 +8,7 @@ References are [Our World in Data](https://ourworldindata.org/search) for chart-
 
 ## Grid and typography
 
-A 1200 px canvas contains the introduction, tools and measurements. The opening headline pairs the tool name with the measurement question. A compact fact row shows the ROS 2 distributions, interfaces and evaluated middleware. The timeline places its controls in a side panel so the plot starts on the same row. Section descriptions appear beneath their headings. On smaller screens the timeline stacks and controls wrap.
+A 1200 px canvas contains the introduction, tools and measurements. The introduction groups the review status and paper title above one headline and one measurement sentence. A compact left-aligned fact row shows the ROS 2 distributions, interfaces and evaluated middleware. The timeline places its controls in a side panel so the plot starts on the same row. Section descriptions appear beneath their headings. On smaller screens the timeline stacks and controls wrap.
 
 Use the system sans-serif stack throughout, with heavier headings and tabular values in the timeline controls. Code uses the local monospace stack. The opening heading scales from 28 to 49 px, body text is 17 px, interactive chart labels start at 14 px, and supporting captions start at 13 px. No font files are required.
 
