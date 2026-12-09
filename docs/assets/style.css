@@ -744,10 +744,17 @@ button:not(.scatter-mark), select {
 }
 
 .desktop-guide .gui-tabs {
-  flex-direction: row;
-  flex-wrap: wrap;
-  gap: 0 16px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 12px;
   margin-bottom: 10px;
+}
+
+.desktop-guide .gui-tabs button {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 0;
+  line-height: 1.35;
 }
 
 .desktop-guide > h4 {
@@ -755,11 +762,18 @@ button:not(.scatter-mark), select {
 }
 
 .desktop-guide .product-recording {
-  max-width: 760px;
+  width: 100%;
+  max-width: none;
 }
 
 .desktop-guide .product-recording + p {
   margin-top: 12px;
+}
+
+@media (max-width: 1000px) {
+  .desktop-guide .gui-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 760px) {
