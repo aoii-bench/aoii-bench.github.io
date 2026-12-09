@@ -183,5 +183,6 @@
   next.addEventListener('click', () => move(1));
   [middleware, link, consumer].forEach(control => control.addEventListener('change', update));
   new ResizeObserver(layout).observe(plot);
+  window.addEventListener('aoii-themechange', layout);
   update();
 })();

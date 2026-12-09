@@ -16,6 +16,8 @@ Use the system sans-serif stack throughout, with heavier headings and tabular va
 
 White is the main surface. The introduction and panels use pale blue `#F4F7FE` against dark navy text. Cobalt `#244FD5` identifies scheduled-time latency and primary actions; teal `#087F79` identifies publish-call latency; violet `#673AB7` identifies AoII. Dropped sends and outages use red marks and bands. Equally weighted marker shapes identify middleware in alphabetical order.
 
+The dark theme uses navy `#0B1220` for the page, `#17263D` for panels and light gray `#EEF3FB` for text. Brighter cobalt, teal, violet and red retain the chart meanings. Original figure SVGs, application captures and recordings keep their own colors on white media panels; they are not inverted.
+
 Use spacing between sections and reserve rules for tables and controls. Use native form controls, original application recordings and a documentation sidebar. Group controls with their charts. Avoid repeating cards, ornamental icons, gradients, faux window chrome, uppercase micro-labels and slogan headings. Preliminary status appears once near each evidence group, with a plain caption explaining conditions.
 
 ## Content and figure grammar

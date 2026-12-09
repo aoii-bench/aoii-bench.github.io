@@ -55,7 +55,9 @@
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
     ctx.clearRect(0, 0, width, height);
 
-    const color = deviation >= 0.075 ? '#ae3553' : '#087f79';
+    const palette = getComputedStyle(document.documentElement);
+    const tone = name => palette.getPropertyValue(name).trim();
+    const color = deviation >= 0.075 ? tone('--loss') : tone('--send');
     const x = t => 22 + t * (width - 44);
     const y = ratio => 10 + ratio * (height - 36);
     const path = t => illustratedPath(t, deviation);
@@ -75,8 +77,8 @@
       ctx.setLineDash([]);
     }
 
-    plot(route, 0, 1, '#e2ebfb', 18);
-    plot(route, 0, 1, '#8297be', 1.7, [5, 5]);
+    plot(route, 0, 1, tone('--route-underlay'), 18);
+    plot(route, 0, 1, tone('--route-guide'), 1.7, [5, 5]);
     const position = 0.06 + 0.88 * Math.min(1, elapsed / travelTime);
     plot(path, 0.06, position, color, 2.7);
 
@@ -84,7 +86,7 @@
     ctx.save();
     ctx.translate(x(position), y(path(position)));
     ctx.rotate(Math.atan2(y(path(ahead)) - y(path(position)), x(ahead) - x(position)));
-    ctx.fillStyle = '#101e44';
+    ctx.fillStyle = tone('--robot-trim');
     ctx.fillRect(-7, -11, 12, 4);
     ctx.fillRect(-7, 7, 12, 4);
     ctx.beginPath();
@@ -162,6 +164,7 @@
     syncPlayback();
   });
   document.addEventListener('visibilitychange', syncPlayback);
+  window.addEventListener('aoii-themechange', draw);
   updateSelection();
   syncPlayback();
 })();

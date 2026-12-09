@@ -156,7 +156,8 @@ $('#campaign-condition').addEventListener('change', renderLocal);
 $('#local-view-picker').addEventListener('change', showLocalView);
 function svg(w,h,s,label){return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${esc(label)}">${s}</svg>`;}
 function txt(x,y,s,anchor='start',size=12){return `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}">${esc(s)}</text>`;}
-function ln(x1,y1,x2,y2,c='#d9e2f2',extra=''){return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" ${extra}/>`;}
+function themeColor(name){return getComputedStyle(document.documentElement).getPropertyValue(name).trim();}
+function ln(x1,y1,x2,y2,c=themeColor('--chart-grid'),extra=''){return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" ${extra}/>`;}
 function renderTrace() {
   if ($('#local-view-trace').hidden) return;
   const traces = (window.AOII_BENCH_TRACES || [])
@@ -186,13 +187,13 @@ function tracePlot(row, max) {
     const time = duration * i / 4;
     marks += txt(x(time), h - 24, fmt(time, Number.isInteger(time) ? 0 : 1) + ' s', i === 4 ? 'end' : 'middle');
   }
-  for (const [key, color] of [['planned', '#244fd5'], ['send', '#087f79']]) {
+  for (const [key, color] of [['planned', themeColor('--planned')], ['send', themeColor('--send')]]) {
     const points = row[key].map(([time, latency]) => x(time) + ',' + y(latency)).join(' ');
     marks += `<polyline class="${key}" fill="none" stroke="${color}" stroke-width="1.2" points="${points}"/>`;
   }
-  marks += ln(left, h - 9, left + 18, h - 9, '#244fd5', 'stroke-width="2"') +
+  marks += ln(left, h - 9, left + 18, h - 9, themeColor('--planned'), 'stroke-width="2"') +
     txt(left + 24, h - 5, 'Planned', 'start', 11) +
-    ln(left + 100, h - 9, left + 118, h - 9, '#087f79', 'stroke-width="2"') +
+    ln(left + 100, h - 9, left + 118, h - 9, themeColor('--send'), 'stroke-width="2"') +
     txt(left + 124, h - 5, 'Send-time', 'start', 11);
   return `<figure><figcaption>${esc(row.rmw)}</figcaption>${svg(w, h, marks, row.rmw + ' actual paired latency time series')}</figure>`;
 }
@@ -200,9 +201,9 @@ const hil = window.RP_FIGURE_STUDY.hil;
 $('#consumer-caption').textContent =
   `Preliminary archive · ${hil.date} · ${hil.rows.length - hil.missing_outcomes} outcomes · ${hil.seeds} seeds`;
 const wireless=data.runs.find(r=>r.id==='wireless');
-function wirelessView(){const rows=[...wireless.rows].sort(alphabetical),w=printing?680:Math.max(320,$('#wireless-chart').clientWidth),h=135,L=95,R=65,x=v=>L+(w-L-R)*v/100;let s='';rows.forEach((r,i)=>{const y=25+i*40,v=r.received/r.scheduled*100;s+=txt(0,y+4,r.rmw)+ln(L,y,w-R,y,'#d9e2f2','stroke-width="7"')+ln(L,y,x(v),y,'#506ba9','stroke-width="7"')+txt(w,y+4,fmt(v,1)+'%','end');});$('#wireless-chart').innerHTML=svg(w,h,s,'Received as a percentage of all scheduled publications');$('#wireless-table').innerHTML=table(['Middleware','Attempted','Received','Scheduled'],rows.map(r=>`<tr><td>${esc(r.rmw)}</td><td>${fmt(r.attempted,0)}</td><td>${fmt(r.received,0)}</td><td>${fmt(r.scheduled,0)}</td></tr>`),'Historical wireless counts');}
+function wirelessView(){const rows=[...wireless.rows].sort(alphabetical),w=printing?680:Math.max(320,$('#wireless-chart').clientWidth),h=135,L=95,R=65,x=v=>L+(w-L-R)*v/100;let s='';rows.forEach((r,i)=>{const y=25+i*40,v=r.received/r.scheduled*100;s+=txt(0,y+4,r.rmw)+ln(L,y,w-R,y,themeColor('--chart-grid'),'stroke-width="7"')+ln(L,y,x(v),y,themeColor('--wireless-bar'),'stroke-width="7"')+txt(w,y+4,fmt(v,1)+'%','end');});$('#wireless-chart').innerHTML=svg(w,h,s,'Received as a percentage of all scheduled publications');$('#wireless-table').innerHTML=table(['Middleware','Attempted','Received','Scheduled'],rows.map(r=>`<tr><td>${esc(r.rmw)}</td><td>${fmt(r.attempted,0)}</td><td>${fmt(r.received,0)}</td><td>${fmt(r.scheduled,0)}</td></tr>`),'Historical wireless counts');}
 const observer=window.AOII_BENCH_OBSERVER,conditions=[...new Map(observer.conditions.map(r=>[r.platform+'|'+r.workload+'|'+r.rate_hz,r])).entries()];$('#observer-condition').innerHTML=conditions.map(([k,r])=>`<option value="${esc(k)}">${esc(r.platform)} · ${esc(r.workload.replace('image-1280x720-mono8','mono image'))} · ${r.rate_hz} Hz</option>`).join('');
-function renderObserver(){const rows=observer.conditions.filter(r=>[r.platform,r.workload,r.rate_hz].join('|')===$('#observer-condition').value).sort(alphabetical),w=printing?680:Math.max(320,$('#observer-chart').clientWidth),h=190,L=96,R=67,min=-.6,max=1.8,x=v=>L+(w-L-R)*(v-min)/(max-min);let s='';for(const v of [-.6,0,.6,1.2,1.8])s+=ln(x(v),10,x(v),145,v===0?'#6982b2':'#e8effa')+txt(x(v),166,fmt(v,1),'middle',10);rows.forEach((r,i)=>{const y=35+i*42;s+=txt(0,y+4,r.rmw,undefined,12);r.cpu_delta_pp.forEach((v,j)=>{s+=`<circle class="dot" cx="${x(v)}" cy="${y+(j-1)*6}" r="3.2" fill="#273852"/>`;});s+=txt(w,y+4,fmt(r.cpu_median_pp,1)+' pp','end',12);});$('#observer-chart').innerHTML=svg(w,h,s,'Paired worker CPU differences in percentage points');}
+function renderObserver(){const rows=observer.conditions.filter(r=>[r.platform,r.workload,r.rate_hz].join('|')===$('#observer-condition').value).sort(alphabetical),w=printing?680:Math.max(320,$('#observer-chart').clientWidth),h=190,L=96,R=67,min=-.6,max=1.8,x=v=>L+(w-L-R)*(v-min)/(max-min);let s='';for(const v of [-.6,0,.6,1.2,1.8])s+=ln(x(v),10,x(v),145,v===0?themeColor('--chart-connector'):themeColor('--chart-grid'))+txt(x(v),166,fmt(v,1),'middle',10);rows.forEach((r,i)=>{const y=35+i*42;s+=txt(0,y+4,r.rmw,undefined,12);r.cpu_delta_pp.forEach((v,j)=>{s+=`<circle class="dot" cx="${x(v)}" cy="${y+(j-1)*6}" r="3.2" fill="${themeColor('--observer-dot')}"/>`;});s+=txt(w,y+4,fmt(r.cpu_median_pp,1)+' pp','end',12);});$('#observer-chart').innerHTML=svg(w,h,s,'Paired worker CPU differences in percentage points');}
 $('#observer-condition').addEventListener('change',renderObserver);
 const extraRuns=data.runs.filter(r=>r.metric!=='paired_latency'&&r.id!==wireless.id);
 if(extraRuns.length){const target=$('#additional-results');target.hidden=false;target.innerHTML='<h3>Additional measured datasets</h3>'+extraRuns.map(r=>'<h4>'+esc(r.label)+'</h4><p>'+esc(r.date+' · '+r.subtitle)+'</p><p>'+esc(r.conditions.join('. '))+'</p>'+table(['Middleware','Planned p99 (ms)','Received','Scheduled'],[...r.rows].sort(alphabetical).map(row=>`<tr><td>${esc(row.rmw)}</td><td>${fmt(row.planned_p99_ms,3)}</td><td>${fmt(row.received,0)}</td><td>${fmt(row.scheduled,0)}</td></tr>`),r.label)+'<p>'+esc(r.table_note+' '+r.caveat)+'</p><p><a data-download data-href="'+esc(r.data_file)+'" hidden>Download dataset</a></p>').join('');}
@@ -212,3 +213,4 @@ let supplementaryOpenBeforePrint=null;
 window.addEventListener('beforeprint',()=>{if(supplementaryOpenBeforePrint===null)supplementaryOpenBeforePrint=supplementaryDetails.open;supplementaryDetails.open=true;printing=true;wirelessView();renderObserver();});
 window.addEventListener('afterprint',()=>{printing=false;if(supplementaryOpenBeforePrint!==null)supplementaryDetails.open=supplementaryOpenBeforePrint;supplementaryOpenBeforePrint=null;wirelessView();renderObserver();});
 setupConditions();showLocalView();wirelessView();renderObserver();downloads();window.addEventListener('resize',()=>{wirelessView();renderObserver();});
+window.addEventListener('aoii-themechange',()=>{renderTrace();wirelessView();renderObserver();});
