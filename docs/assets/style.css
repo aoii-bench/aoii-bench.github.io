@@ -1679,3 +1679,16 @@ button:not(.scatter-mark), select {
     background: var(--paper);
   }
 }
+
+@media screen {
+  .documentation .docs-layout {
+    container-type: inline-size;
+  }
+
+  #quickstart > .code-panel,
+  #quickstart > .terminal-demo,
+  #quickstart #bench-demo {
+    width: calc(100% + max(0px, min(72px, calc(100cqw - 1128px))));
+    max-width: none;
+  }
+}
