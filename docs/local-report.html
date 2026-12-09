@@ -258,10 +258,10 @@
 
   <section class="report-notes" aria-labelledby="report-method">
     <h2 id="report-method">Measurement notes</h2>
-    <p>Matched publisher and sequence, same received cohort; planned = receive entry - scheduled; send = receive entry - publish-call entry. Only receives before close. Same-host CLOCK_MONOTONIC; nearest-rank p99. No finite latency for a missing sample.</p>
-    <p>Never attempted = scheduled − attempted. Attempted but not received = attempted − received. Missing samples have no finite latency. Publisher-lag p99 uses all attempts. A ratio of quantiles is not a per-sample additive decomposition.</p>
-    <p>The C++ publisher and subscriber ran in a private loopback namespace with native RMW defaults on a shared desktop-class x86-64 WSL host. Conditions ran sequentially, one round each. The runs used no CPU pinning, and other host activity was uncontrolled.</p>
-    <p>The GUI monitored and recorded the Cyclone DDS and Fast DDS large-payload runs at 1,000 Hz. Zenoh used CLI collection. One image run at 100 Hz had a brief GUI inspection. The result-review footage was recorded after collection. The campaign covers local loopback performance.</p>
+    <p>Both latency measures match publisher and sequence for the same receives before close.<br>Planned = receive entry - scheduled;<br>send = receive entry - publish-call entry.<br>The same-host clock is CLOCK_MONOTONIC, and p99 uses nearest rank.</p>
+    <p>Never attempted = scheduled − attempted.<br>Attempted but not received = attempted − received.<br>Missing samples have no finite latency.<br>Publisher-lag p99 uses all attempts.<br>A ratio of quantiles is not a per-sample additive decomposition.</p>
+    <p>The C++ publisher and subscriber ran in a private loopback namespace with native RMW defaults on a shared desktop-class x86-64 WSL host.<br>Conditions ran sequentially, one round each.<br>The runs used no CPU pinning, and other host activity was uncontrolled.</p>
+    <p>The GUI monitored and recorded the Cyclone DDS and Fast DDS large-payload runs at 1,000 Hz, while Zenoh used CLI collection.<br>One image run at 100 Hz had a brief GUI inspection.<br>The result-review footage was recorded after collection.</p>
     <p class="data-links">
       <a data-download data-href="data/campaign.json" hidden>Summary and original-file hashes</a>
       <a data-download data-href="data/campaign-ledger.csv.gz" hidden>Complete matched ledger</a>
