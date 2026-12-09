@@ -278,6 +278,33 @@ picture{display:block}picture img{width:100%}#local-dataset{margin-top:12px;max-
   min-width: 0;
 }
 
+#replay {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid #aebdd7;
+  border-radius: 3px;
+  background: white;
+  color: var(--accent);
+  font-size: 15px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+#replay:hover {
+  border-color: var(--accent);
+  background: #e7efff;
+}
+
+#replay .replay-icon {
+  font-size: 19px;
+  font-variant-emoji: text;
+}
+
 .timeline-figure {
   min-width: 0;
   padding: 16px 18px 0;
@@ -845,6 +872,9 @@ button:not(.scatter-mark), select {
 
 .desktop-guide .product-recording + p {
   margin-top: 12px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
 }
 
 @media (max-width: 1000px) {

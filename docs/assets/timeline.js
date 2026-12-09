@@ -15,6 +15,11 @@
   let aoiiStart;
   let playhead = Infinity;
   let animation;
+  function replayLabel(playing) {
+    replay.querySelector('.replay-icon').textContent = playing ? '⏭︎' : '▶︎';
+    replay.querySelector('.replay-label').textContent = playing ? 'Skip to end' : 'Replay';
+    replay.setAttribute('aria-label', playing ? 'Skip to end of timeline' : 'Replay timeline');
+  }
 
   function render() {
     const width = Math.max(1, chart.clientWidth);
@@ -100,7 +105,7 @@
   function update() {
     cancelAnimationFrame(animation);
     playhead = Infinity;
-    replay.textContent = 'Replay timeline';
+    replayLabel(false);
     const values = Object.fromEntries(Object.entries(controls).map(([name, input]) => [name, input.valueAsNumber ?? Number(input.value)]));
     model = window.AoIIBenchModel(parameters, values);
     const firstRise = model.aoii.find(([, age]) => age > 0);
@@ -126,19 +131,19 @@
     cancelAnimationFrame(animation);
     if (Number.isFinite(playhead) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
       playhead = Infinity;
-      replay.textContent = 'Replay timeline';
+      replayLabel(false);
       render();
       return;
     }
     const start = performance.now();
     playhead = 0;
-    replay.textContent = 'Show complete run';
+    replayLabel(true);
     render();
     const frame = now => {
       playhead = (now - start) / 4500 * model.horizon;
       if (playhead >= model.horizon) {
         playhead = Infinity;
-        replay.textContent = 'Replay timeline';
+        replayLabel(false);
       } else {
         animation = requestAnimationFrame(frame);
       }
